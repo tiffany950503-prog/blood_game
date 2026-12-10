@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f9f5">
+<meta name="description" content="跟著急救小隊展開止血小英雄冒險！從穩住自己、確認安全、呼救分工到直接加壓與交接，無血腥、不倒數的校園急救觀念學習站。">
+<title>止血小英雄｜急救小隊 First Aid Club</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap');
+:root{--ink:#263f34;--muted:#788179;--green:#327d58;--deep:#266446;--mint:#e8f3e9;--line:#dfe5db;--paper:#f8f9f5;--orange:#ec9552;--gold:#e7b24d;--bleed:#3b274b;--bleed-ink:#241933;--radius:19px;--shadow:0 3px 0 rgba(51,77,49,.035)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:28px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+button,a,input{font:inherit;-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+button{cursor:pointer;color:inherit;border:0;background:none}
+button:disabled{cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #d59b36;outline-offset:4px}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p{margin:0}
+svg{display:block}
+.icon{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sprites{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+.wrap{width:min(1280px,calc(100% - 104px));margin-inline:auto}
+
+/* Header */
+.site-header{height:77px;background:#fffefb;border-bottom:1px solid #e4e8df;position:relative;z-index:20}
+.header-inner{height:100%;display:flex;align-items:center;gap:23px}
+.brand{display:inline-flex;align-items:center;gap:11px;flex-shrink:0}
+.brand-mark{width:43px;height:45px;transform:rotate(-5deg);transition:transform .25s}
+.brand:hover .brand-mark{transform:rotate(5deg)}
+.brand-name{font-size:22px;font-weight:900;line-height:1.3;letter-spacing:1.5px}
+.brand small{display:block;font-family:Arial,sans-serif;font-size:8px;font-weight:800;letter-spacing:2.75px;color:#69776b;margin-top:2px}
+.main-nav{display:flex;align-items:stretch;height:100%;gap:29px;margin-left:auto}
+.nav-item{display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;color:#687268;font-size:14px;font-weight:600;padding:0 2px;transition:color .2s}
+.nav-item .icon{width:17px;height:17px}
+.nav-item.active,.nav-item:hover{color:var(--deep)}
+.nav-item.active:after{content:"";position:absolute;bottom:15px;height:3px;left:2px;right:2px;border-radius:3px;background:#75a280}
+.header-tools{display:flex;align-items:center;gap:8px}
+.badges-button{font-size:13px;font-weight:700;display:flex;align-items:center;gap:7px;border:1px solid #dfdfcd;border-radius:12px;background:#fffdf4;padding:10px 12px;transition:transform .2s,background .2s;white-space:nowrap}
+.badges-button:hover{background:#fff3d6;transform:translateY(-2px)}
+.badges-button .icon{color:#b48a36;width:19px;height:19px}
+.badge-count{min-width:20px;height:20px;display:grid;place-items:center;border-radius:6px;background:#efe3be;color:#8d702d;font:700 10px Arial}
+.sound-button,.vibe-button,.mobile-nav-button{display:grid;place-items:center;width:38px;height:39px;border:1px solid #dce3d7;border-radius:11px;background:#fffefa;color:#7b8973;transition:background .2s,color .2s}
+.sound-button .icon,.vibe-button .icon{width:18px;height:18px}
+.sound-button[aria-pressed=true],.vibe-button[aria-pressed=true]{background:#e6f1e0;color:#3a754c;border-color:#bdd4b6}
+.mobile-nav-button{display:none}
+
+/* Hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid #cddfc8;border-radius:23px;background:#e1efde;margin-top:24px;min-height:310px}
+.hero:after{content:"";pointer-events:none;position:absolute;inset:0;z-index:-1;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 130 130' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.5' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-landscape{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero-copy{padding:28px 38px 29px;position:relative;max-width:63%;z-index:2}
+.eyebrow-pill{display:inline-flex;align-items:center;gap:8px;color:#426e48;border:1px solid #bdd5b7;background:#f3f9eccc;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.7px;padding:4px 11px}
+.eyebrow-pill .dot{height:6px;width:6px;background:#7c9e5d;border-radius:50%;box-shadow:0 0 0 3px #7c9e5d16}
+.hero h1{font-size:clamp(43px,4.25vw,62px);letter-spacing:3px;font-weight:900;line-height:1.3;margin:7px 0 8px;color:#294f39}
+.hero-title-accent{position:relative;display:inline-block}
+.hero-title-accent:after{content:"";height:7px;position:absolute;left:-1px;right:-3px;bottom:8px;background:#e9bc68;border-radius:81% 28% 60% 31%;z-index:-1;transform:rotate(-1.5deg)}
+.title-rays{width:27px;height:31px;display:inline-block;vertical-align:top;margin:8px 0 0 3px}
+.hero-copy>p{font-size:14px;line-height:1.85;letter-spacing:.3px;color:#506c54}
+.hero-meta{display:flex;align-items:center;gap:14px;margin-top:13px;color:#557459;font-size:11px;font-weight:600}
+.hero-meta span{display:flex;align-items:center;gap:6px}
+.hero-meta span+span{border-left:1px solid #b8cfb4;padding-left:14px}
+.hero-meta .icon{width:14px;height:14px}
+.hero-actions{display:flex;align-items:center;gap:14px;margin-top:19px}
+.hero-actions .primary{box-shadow:0 3px 0 #225a3e;min-height:43px;padding-inline:20px}
+.hero-actions small{font-size:11px;color:#6c8165;display:flex;align-items:center;gap:5px}
+.hero-actions small .icon{width:14px;height:14px;color:#a38a47}
+.hero-companion{position:absolute;right:8%;bottom:2px;width:330px;z-index:1}
+.mascot-button{display:block;width:100%;padding:0;position:relative;border-radius:45%;outline-offset:-10px}
+.companion-character{width:100%;height:auto;overflow:visible;transition:transform .25s}
+.mascot-bob{animation:mascot-bob 4s ease-in-out infinite}
+.mascot-shadow{transform-origin:174px 233px;animation:shadow-breathe 4s ease-in-out infinite}
+.mascot-button:hover .companion-character{transform:rotate(-2deg) scale(1.025)}
+.hero-companion.is-cheering .mascot-bob{animation:mascot-cheer .65s ease}
+.highfive-label{display:inline-flex;align-items:center;justify-content:center;gap:5px;position:absolute;bottom:9px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:700;color:#54734c;background:#fff9e9e8;border:1px solid #cdd8b7;box-shadow:0 2px 0 #77936b14;border-radius:20px;padding:6px 11px;transition:background .2s}
+.highfive-label .icon{width:13px;height:13px}
+.mascot-button:hover .highfive-label{background:#fff2cb}
+.companion-speech{position:absolute;right:-69px;top:10px;background:#fffdf2;border:1px solid #cbd9b7;border-radius:15px 15px 15px 4px;box-shadow:0 4px 0 #6588590c;padding:11px 15px;max-width:173px;min-width:135px;color:#4f754b;font-size:12px;font-weight:700;line-height:1.75;z-index:3;transform:rotate(2deg)}
+.companion-speech:after{content:"";position:absolute;bottom:-7px;left:13px;width:12px;height:12px;transform:skewY(-35deg);background:#fffdf2;border-bottom:1px solid #cbd9b7;border-left:1px solid #cbd9b7}
+.companion-speech small{display:block;font-size:8px;font-family:Arial,sans-serif;letter-spacing:1.6px;color:#96a087;margin-bottom:2px}
+.hero-sparkle{animation:twinkle 3.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+
+/* Section Heading */
+.section-heading{display:flex;align-items:center;gap:12px;margin:27px 0 16px}
+.section-icon{display:flex;align-items:center;justify-content:center;width:35px;height:35px;border-radius:11px;background:#e3ecdc;color:#49794c}
+.section-icon .icon{width:22px;height:22px}
+.section-heading h2{font-size:25px;font-weight:800;letter-spacing:1px;line-height:1.35}
+.section-caption{font-size:12px;color:#7c847b;margin-left:4px;letter-spacing:.3px}
+.section-code{margin-left:auto;color:#939d91;font-size:9px;font-family:Arial,sans-serif;font-weight:700;letter-spacing:2.3px;display:flex;align-items:center;gap:9px}
+.section-code:before{content:"";width:25px;height:1px;background:#bdc9b9}
+
+/* Game Layout & Card */
+.game-layout{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(260px,1fr);gap:23px;align-items:start}
+.card{border:1px solid var(--line);background:#fffefb;border-radius:var(--radius);box-shadow:var(--shadow)}
+.game-card{padding:23px;min-width:0}
+.mission-enter{animation:mission-enter .36s ease both}
+.mission-topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.mission-label{font:800 10px/1.4 Arial,sans-serif;letter-spacing:1.5px;color:#3b7750;background:#e7f1e4;border:1px solid #d7e7d1;border-radius:6px;padding:5px 8px}
+.trained-tag{font-size:11px;font-weight:700;color:#8e6825;background:#fff4d8;border:1px solid #e7d39c;border-radius:6px;padding:4px 8px;display:inline-flex;align-items:center;gap:4px}
+.trained-tag .icon{width:13px;height:13px}
+.reward-preview{display:flex;align-items:center;gap:5px;color:#938056;font-size:10px;margin-left:auto}
+.reward-preview .icon{width:14px;height:14px;color:#bf963d;fill:#f3d588}
+.reward-preview b{color:#927032;font:800 11px Arial,sans-serif}
+
+/* Stepper */
+.chapter-stepper{display:flex;align-items:center;gap:4px;overflow-x:auto;padding:8px 10px;margin-bottom:16px;background:#f5f8f0;border:1px solid #e1e8d8;border-radius:12px;scrollbar-width:thin}
+.chapter-step{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:8px;font-size:11px;font-weight:600;color:#8c9684;white-space:nowrap;flex-shrink:0;transition:background .2s,color .2s}
+.chapter-step i{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;font:700 9px Arial;font-style:normal;background:#e6ece0;color:#7e8a77}
+.chapter-step.done{color:#4d7a4c;background:#eaf3e4}
+.chapter-step.done i{background:#6d9a66;color:#fff}
+.chapter-step.active{color:#265a3c;background:#dcecd4;font-weight:800;box-shadow:0 0 0 1px #9ec197}
+.chapter-step.active i{background:#327d58;color:#fff}
+.chapter-sep{width:10px;height:1px;background:#d6dfd0;flex-shrink:0}
+
+/* Casualty Status Strip */
+.casualty-bar{display:flex;align-items:center;gap:12px;padding:10px 13px;margin-bottom:15px;border-radius:13px;background:#fbf9f0;border:1px solid #e5dfc9}
+.casualty-avatar{width:46px;height:46px;flex-shrink:0;border-radius:50%;background:#fffdf6;border:1.5px solid #d5ceb6;display:grid;place-items:center;overflow:hidden}
+.casualty-avatar svg{width:42px;height:42px}
+.casualty-info{flex:1;min-width:0}
+.casualty-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px}
+.casualty-name{font-size:12px;font-weight:800;color:#3d5343}
+.state-pill{font-size:10px;font-weight:700;padding:2px 8px;border-radius:12px;background:#efe6cf;color:#7d622a}
+.state-pill.calm{background:#e2f0df;color:#356b46}
+.state-pill.tense{background:#f7e5cc;color:#8e5822}
+.casualty-quote{font-size:12px;color:#5f6b5e;line-height:1.65}
+.time-accel-tag{font-size:10px;font-weight:700;color:#5c7466;background:#eef3ec;border:1px solid #d7e1d5;border-radius:8px;padding:4px 8px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.time-accel-tag .icon{width:12px;height:12px}
+
+/* Scene & Stage Header */
+.stage-header{margin-bottom:14px}
+.stage-badge-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.level-label{font-size:11px;font-weight:700;color:#527456;background:#ebf3e6;padding:3px 9px;border-radius:12px}
+.stage-header h3{font-weight:800;font-size:clamp(19px,1.7vw,24px);letter-spacing:.5px;line-height:1.45;margin-bottom:5px}
+.stage-header p{font-size:13.5px;line-height:1.85;color:#59665a}
+
+/* Interactive Boards inside Game Card */
+.stage-board{position:relative;background:radial-gradient(ellipse at 50% 35%,#f7fbf0,#ebf3e3);border:1px solid #d9e6cf;border-radius:15px;padding:15px;margin-top:12px}
+.board-label{display:flex;align-items:center;justify-content:center;gap:5px;font-size:10px;font-weight:600;color:#73846b;letter-spacing:.3px;margin-bottom:10px}
+.board-label .icon{width:13px;height:13px}
+
+/* Coach Row & Hints */
+.coach-row{display:flex;align-items:center;gap:10px;margin-top:14px;padding:11px 12px;border:1px solid #e1e9d9;border-radius:11px;background:#f4f8ef;transition:background .2s,border-color .2s}
+.coach-avatar{width:33px;height:34px;flex-shrink:0;transform:rotate(-6deg)}
+.coach-copy{font-size:12px;line-height:1.75;flex:1;color:#566b4e}
+.coach-copy strong{color:#3c6639;font-size:11px;margin-right:6px}
+.coach-hint{display:flex;align-items:center;gap:4px;flex-shrink:0;color:#8f793e;background:#fffbef;border:1px solid #e3dbc2;border-radius:7px;padding:7px 9px;font-size:11px;font-weight:600}
+.coach-hint .icon{width:13px;height:13px}
+.coach-row.hint-open{background:#fff8e7;border-color:#ecdfb8}
+
+/* Buttons & Footer */
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:white;font-size:13px;font-weight:700;letter-spacing:.4px;border-radius:10px;min-height:42px;padding:10px 18px;transition:background .18s,transform .18s,box-shadow .18s;white-space:nowrap}
+.primary:hover:not(:disabled){background:var(--deep);box-shadow:0 4px 10px #305c3a23;transform:translateY(-2px)}
+.primary:active:not(:disabled){transform:translateY(1px)}
+.primary:disabled{background:#e2e7dd;color:#899480;box-shadow:none}
+.primary .icon{width:17px;height:17px}
+.secondary{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #d4dece;border-radius:10px;padding:10px 14px;font-size:12px;font-weight:600;background:#fffefb;min-height:42px;transition:background .2s,transform .2s}
+.secondary:hover:not(:disabled){background:#f0f5eb;transform:translateY(-1px)}
+.secondary .icon{width:16px;height:16px}
+.text-button{font-size:11.5px;color:#74816b;text-decoration:underline;text-underline-offset:3px;padding:6px 8px}
+.game-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px}
+.answer-hint{font-size:11.5px;color:#798472;display:flex;align-items:center;gap:6px;line-height:1.6}
+.answer-hint .icon{height:15px;width:15px}
+.feedback{margin-top:12px;background:#fff4df;border:1px solid #ead8b3;border-radius:10px;padding:11px 13px;line-height:1.8;font-size:12.5px;color:#7e5f25;animation:fade-in .2s ease}
+.feedback.good{background:#e9f5e6;border-color:#c2dec0;color:#2f6642}
+.safety-banner{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;font-weight:600;color:#6f6448;background:#fbf6e8;border:1px solid #eadec2;border-radius:9px;padding:8px 12px;margin-top:15px}
+.safety-banner .icon{width:14px;height:14px;color:#b48636}
+
+/* Prep Stage: Breathe + Hazard + PPE + Call */
+.prep-breathe-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 13px;border-radius:12px;background:#fffdf7;border:1.5px solid #d8e3d1;margin-bottom:13px}
+.prep-breathe-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.prep-breathe-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:10px;border:1.5px solid #5b946a;background:#eaf5e6;color:#27583a;font-size:12.5px;font-weight:800;user-select:none;touch-action:none;transition:transform .15s,background .2s}
+.prep-breathe-btn.holding{transform:scale(1.04);background:#d9eed4}
+.prep-breathe-btn.done{border-color:#4b8758;background:#e3f3e0;color:#265b3a}
+.hazard-scene{position:relative;width:100%;max-width:520px;margin:0 auto;border-radius:13px;overflow:hidden;border:1px solid #d4e0cb;background:#e8f0df}
+.hazard-scene svg{width:100%;height:auto}
+.hazard-hotspot{position:absolute;transform:translate(-50%,-50%);padding:6px 10px;border-radius:20px;background:#fff9e6eb;border:2px solid #d6963c;color:#7a4e17;font-size:11px;font-weight:800;box-shadow:0 4px 12px #00000018;display:inline-flex;align-items:center;gap:4px;animation:pulse-ring 2.2s infinite}
+.hazard-hotspot.found{background:#e3f3e0;border-color:#4b8758;color:#265b3a;animation:none}
+.ppe-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.ppe-card{padding:11px 8px;border-radius:12px;border:1.5px solid #dce4d6;background:#fffdf7;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:700;transition:all .18s}
+.ppe-card:hover:not(:disabled){border-color:#8eb28a;transform:translateY(-2px);background:#f2f8ed}
+.ppe-card.selected{background:#e6f3e2;border-color:#448053;color:#245738}
+.ppe-card.wrong{background:#fff3df;border-color:#dfa55a}
+.five-ws{background:#fffdf5;border:1px solid #e2dcc4;border-radius:11px;padding:10px 12px;font-size:12px;color:#5c6855;line-height:1.75;margin-top:10px}
+.five-ws strong{color:#356747}
+.script-choices{display:grid;gap:8px;margin-top:8px}
+.script-choice{text-align:left;padding:11px 13px;border-radius:11px;border:1.5px solid #dce4d6;background:#fffdf8;font-size:12.5px;line-height:1.65;transition:all .18s}
+.script-choice:hover:not(:disabled){background:#eef6e8;border-color:#8cb288}
+.script-choice.correct{background:#e6f3e2;border-color:#448053;font-weight:700;color:#235436}
+.script-choice.wrong{background:#fff4df;border-color:#dfb16b}
+
+/* Assess Bleeding */
+.assess-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:center}
+.wound-view{position:relative;border-radius:13px;background:#f7f2e3;border:1px solid #dfd7be;padding:10px;overflow:hidden}
+.wound-view svg{width:100%;height:auto}
+.clue-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.clue-btn{padding:10px;border-radius:11px;border:1.5px solid #dce3d4;background:#fffdf7;text-align:left;transition:all .18s}
+.clue-btn:hover{border-color:#8bb087;background:#f2f8ed}
+.clue-btn.inspected{border-color:#4d8759;background:#eaf4e6}
+.clue-btn strong{display:flex;align-items:center;gap:5px;font-size:12px;color:#2d4f3d}
+.clue-btn span{display:block;font-size:11px;color:#687567;margin-top:3px;line-height:1.5}
+.severity-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.severity-btn{padding:12px;border-radius:12px;border:1.5px solid #d7e1d1;background:#fffdf7;font-size:13px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:4px;transition:all .18s}
+.severity-btn small{font-size:11px;font-weight:500;color:#6f7b6e}
+.severity-btn:hover:not(:disabled){border-color:#8bb087;background:#f1f8ec}
+.severity-btn.selected{background:#e5f3e1;border-color:#3f7e51;color:#235436}
+
+/* Gather Improvised Materials */
+.gather-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:14px;align-items:start}
+.wound-dropzone{border:2px dashed #93b38d;border-radius:13px;background:#fffdf5;padding:14px;text-align:center;transition:all .2s}
+.wound-dropzone.active-zone{border-color:#327d58;background:#e8f5e5;box-shadow:0 0 0 4px #6fa57b20}
+.wound-dropzone.covered{border-style:solid;border-color:#4b8758;background:#ebf6e8}
+.tray-box{border:1px solid #dce4d5;border-radius:13px;background:#f9fbf5;padding:11px;margin-top:10px}
+.tray-box h4{font-size:12px;color:#4a6950;margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.tray-items{display:flex;gap:6px;flex-wrap:wrap;min-height:28px}
+.tray-chip{padding:4px 9px;border-radius:14px;background:#e2f0df;color:#27583a;font-size:11px;font-weight:700}
+.item-pool{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.item-card{padding:10px 9px;border-radius:11px;border:1.5px solid #dce4d6;background:#fffdf8;text-align:left;display:flex;flex-direction:column;gap:3px;transition:all .18s}
+.item-card:hover:not(:disabled){border-color:#8bb087;transform:translateY(-2px);background:#f2f8ed}
+.item-card.picked{background:#e7f3e4;border-color:#4c8658}
+.item-card.rejected{background:#fff4df;border-color:#dfa860}
+.item-card strong{font-size:12.5px;color:#294938}
+.item-card small{font-size:10.5px;color:#748173}
+
+/* Direct Pressure / Packing / Tourniquet */
+.topdown-stage{position:relative;max-width:460px;margin:0 auto}
+.topdown-canvas{position:relative;height:210px;border-radius:14px;background:#f4efe0;border:1px solid #dfd7be;overflow:hidden;touch-action:none;user-select:none}
+.topdown-canvas svg{width:100%;height:100%}
+.cover-cloth{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-3deg);width:128px;height:92px;border-radius:12px;background:#fffdf4;border:1.5px solid #c9c7b2;box-shadow:0 5px 12px #00000014;display:grid;place-items:center;transition:all .2s}
+.cover-cloth.towel{background:#f3f7fa;border-color:#a9bfd0}
+.cover-cloth.shirt{background:#eef3e6;border-color:#aec2a4}
+.soak-stain{position:absolute;width:44px;height:32px;border-radius:50%;background:radial-gradient(circle,#3b274b88,#3b274b11 72%,transparent);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+.player-hands{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:138px;height:86px;pointer-events:none;opacity:.85;transition:transform .12s}
+.topdown-canvas.pressing .player-hands{transform:translate(-50%,-50%) scale(.92)}
+.meters-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.meter-box{background:#fffdf6;border:1px solid #dfe5d6;border-radius:10px;padding:8px 10px}
+.meter-head{display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;color:#5a6b58;margin-bottom:5px}
+.force-bar{position:relative;height:12px;border-radius:8px;background:#e4eadf;overflow:hidden}
+.force-green-zone{position:absolute;top:0;bottom:0;background:#b9dec0;border-inline:1.5px solid #498758}
+.force-needle{position:absolute;top:0;bottom:0;width:8px;border-radius:4px;background:#295d3e;transition:left .08s linear}
+.soak-bar{height:12px;border-radius:8px;background:#e7e5ee;overflow:hidden}
+.soak-fill{height:100%;width:0%;background:linear-gradient(90deg,#7c6991,#3b274b);transition:width .15s}
+.sim-track{height:10px;background:#e5ece0;border-radius:9px;overflow:hidden}
+.sim-fill{height:100%;width:0;background:linear-gradient(90deg,#86b072,#327d58);transition:width .12s}
+.sim-metric{display:flex;justify-content:space-between;font-size:11px;color:#627160;margin-top:5px}
+.peek-modal-box{margin-top:10px;padding:12px;border-radius:12px;background:#fff8e6;border:1.5px solid #e4c686;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.peek-modal-box strong{font-size:12.5px;color:#6f501b}
+.peek-actions{display:flex;gap:8px}
+
+/* Comfort & Warmth */
+.comfort-choices{display:grid;gap:8px;margin-top:8px}
+.comfort-btn{text-align:left;padding:11px 13px;border-radius:11px;border:1.5px solid #dce4d6;background:#fffdf8;font-size:12.5px;line-height:1.65;transition:all .18s}
+.comfort-btn:hover:not(:disabled){background:#eef6e8;border-color:#8cb288}
+.comfort-btn.selected{background:#e5f3e1;border-color:#448053;font-weight:700;color:#235436}
+.comfort-btn.wrong{background:#fff4df;border-color:#dfb16b}
+.warmth-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 13px;border-radius:12px;background:#f4f8ef;border:1px solid #d9e5d1;margin-top:10px}
+
+/* Handoff */
+.handoff-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0}
+.info-card-btn{padding:11px 9px;border-radius:12px;border:1.5px solid #d7e1d1;background:#fffdf7;text-align:left;transition:all .18s}
+.info-card-btn:hover:not(:disabled){border-color:#8bb087;transform:translateY(-2px);background:#f1f8ec}
+.info-card-btn.sent{background:#e5f3e1;border-color:#488557}
+.info-card-btn small{display:block;font-size:10px;font-weight:800;color:#6d846c}
+.info-card-btn strong{display:block;font-size:12px;color:#264635;margin-top:3px;line-height:1.5}
+.aftercare-box{background:#f3f7f4;border:1px solid #d5e2db;border-radius:11px;padding:11px 13px;font-size:12px;line-height:1.8;color:#4a6357;margin-top:10px}
+
+/* Rescue Report on Victory */
+.report-box{text-align:left;background:#f6f9f1;border:1px solid #d7e4ce;border-radius:14px;padding:15px 16px;margin:15px 0}
+.report-box h4{font-size:14px;font-weight:800;color:#2c563d;display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.report-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.report-metric{background:#fffdf7;border:1px solid #e1e7d8;border-radius:10px;padding:9px 11px}
+.report-metric small{display:block;font-size:10px;color:#7b8677}
+.report-metric strong{font-size:16px;font-weight:800;color:#2f6846}
+.report-list{margin:0;padding-left:18px;font-size:12px;line-height:1.8;color:#4f6252}
+.report-improve{margin-top:10px;padding-top:9px;border-top:1px dashed #d6e0ce;font-size:12px;color:#78612b;line-height:1.7}
+
+/* Aside Progress */
+aside{display:flex;flex-direction:column;gap:15px}
+.progress-card{padding:21px 21px 17px}
+.card-title{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;letter-spacing:.65px}
+.card-title .icon{color:#587f50;width:20px;height:20px}
+.rank-row{display:flex;align-items:center;gap:10px;margin-top:18px}
+.rank-orb{height:43px;width:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#e9f1df,#dce9d4);border:1px solid #cfdfc5;color:#69915a;transform:rotate(-5deg)}
+.rank-orb .icon{height:25px;width:25px;transform:rotate(5deg)}
+.rank-orb.max{color:#ab8130;background:linear-gradient(135deg,#fff1bf,#f0d188);border-color:#e4cb8d}
+.rank-row small{display:block;color:#929985;font-size:9px;margin-bottom:3px}
+.rank-name{font-size:14px;font-weight:800;color:#527146;letter-spacing:.5px}
+.progress-caption{display:flex;justify-content:space-between;align-items:center;margin-top:15px;font-size:10.5px;color:#838b7e}
+.xp-counter{font:700 10px Arial;color:#8b967d}
+.xp-counter b{color:#4d7f4d;font-size:16px}
+.xp-track{height:9px;background:#e7ecdf;border-radius:9px;padding:2px;margin-top:7px;overflow:hidden}
+.xp-fill{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#85ad72,#477e55);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.counter{font-family:Arial,sans-serif;letter-spacing:1px;color:#85927d}
+.counter b{color:#3c784a;font-size:14px}
+.route-caption{padding-top:13px;border-top:1px dashed #e3e7d9;margin-top:16px}
+.progress-list{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.progress-item{display:flex;align-items:center;text-align:left;gap:9px;width:100%;padding:9px 7px;border-radius:9px;min-height:40px;font-size:11.5px;font-weight:600;color:#909789;transition:background .2s,transform .2s}
+.progress-item.active{background:#edf5e8;color:#416d42}
+.progress-item.done{color:#577952}
+.progress-item:not(:disabled):hover{background:#eef5e6;transform:translateX(2px)}
+.step-num{display:grid;place-items:center;width:25px;height:25px;flex-shrink:0;border-radius:50%;font:700 10px Arial;background:#eff1eb;color:#929b8a;border:1px solid #e3e7df}
+.active .step-num{background:#6e9767;color:white;border-color:#6e9767;box-shadow:0 0 0 3px #6e976712}
+.done .step-num{background:#e1eedb;color:#387342}
+.step-end{margin-left:auto}
+.step-end .icon{width:12px;height:12px;color:#a5ad9e}
+.step-end .current{font-size:9px;color:#4d7d4c;background:#dcebd3;padding:3px 5px;border-radius:4px;white-space:nowrap}
+.mini-reward{display:flex;align-items:center;gap:10px;width:100%;padding:10px 11px;margin-top:15px;text-align:left;border:1px solid #e8dfc2;background:linear-gradient(115deg,#fffbef,#f7f1de);border-radius:11px;transition:transform .2s,border-color .2s}
+.mini-reward:hover{transform:translateY(-2px);border-color:#d3bc7a}
+.mini-reward>.medal-svg{width:34px;height:38px;flex-shrink:0}
+.mini-reward small{display:block;color:#a28e58;font-size:9px}
+.mini-reward strong{display:block;color:#887242;font-size:11px;margin-top:2px}
+.mini-reward>.icon{width:14px;margin-left:auto;color:#a08c58}
+.tip-card{position:relative;overflow:hidden;padding:17px 20px 18px;border:1px solid #e9dfc4;background:#fbf6e5;border-radius:16px}
+.tip-card:after{content:"+";position:absolute;font:800 88px Arial;right:-12px;bottom:-31px;transform:rotate(15deg);color:#eeddad;opacity:.5}
+.tip-heading{display:flex;align-items:center;gap:8px;color:#776634;font-size:14px;font-weight:700}
+.tip-heading .icon{width:18px;height:18px;color:#b28a36}
+.tip-card p{margin-top:8px;font-size:12px;line-height:1.85;color:#8a7b54;position:relative;z-index:1}
+
+/* Knowledge Section */
+.knowledge-section{margin:30px 0 30px}
+.knowledge-section .section-heading{margin-top:0}
+.knowledge-section .section-icon{background:#f0e9d7;color:#938051}
+.knowledge-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.knowledge-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;padding:16px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.knowledge-card:hover{transform:translateY(-4px);border-color:#a9bea0;box-shadow:0 6px 0 #68805508}
+.knowledge-art{height:54px;width:62px;flex-shrink:0;display:grid;place-items:center;border-radius:12px;background:#edf3e6}
+.knowledge-card:nth-child(2) .knowledge-art{background:#fbefde}
+.knowledge-card:nth-child(3) .knowledge-art{background:#eaf1f1}
+.knowledge-card:nth-child(4) .knowledge-art{background:#f3ede2}
+.knowledge-art .option-art{width:54px;height:40px;transition:transform .25s}
+.knowledge-card:hover .option-art{transform:rotate(-6deg) scale(1.07)}
+.knowledge-copy small{font:700 8px Arial;letter-spacing:1.4px;color:#83937e}
+.knowledge-title{display:block;font-size:15px;font-weight:700;margin:4px 0}
+.knowledge-desc{display:block;font-size:11.5px;color:#7e887b;line-height:1.5}
+.knowledge-card>.icon{position:absolute;right:14px;top:16px;width:15px;color:#82947b}
+.supplies-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+.supplies-table th,.supplies-table td{border:1px solid #dce4d5;padding:8px 10px;text-align:left;line-height:1.6}
+.supplies-table th{background:#edf4e7;color:#2f593f;font-weight:800}
+.supplies-table tr:nth-child(even) td{background:#fafcf7}
+.safety-note{display:flex;align-items:flex-start;justify-content:center;gap:7px;color:#87907f;font-size:11px;line-height:1.8;margin:24px auto 30px;text-align:center}
+.safety-note .icon{width:14px;height:17px}
+footer{border-top:1px solid var(--line);background:#f0f3eb;padding:18px 0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.footer-brand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#61745c}
+.footer-brand svg{width:24px;height:25px}
+.footer-inner>span{font-size:10px;color:#899380;letter-spacing:.5px}
+
+/* Dialogs */
+.dialog-overlay{position:fixed;inset:0;z-index:100;background:#203b2f70;backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:20px;animation:fade-in .18s ease}
+.dialog{position:relative;max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain;background:#fffefa;border:1px solid #f0f2e9;border-radius:24px;width:min(100%,580px);padding:30px;box-shadow:0 22px 100px #19342533;animation:pop-in .23s ease;scrollbar-width:thin;scrollbar-color:#c7d5bc transparent}
+.close-dialog{position:absolute;z-index:5;right:15px;top:15px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#72816b;background:#eff3e9;transition:background .2s,transform .2s}
+.close-dialog:hover{background:#e0ead9;transform:rotate(90deg)}
+.close-dialog .icon{width:17px;height:17px}
+.modal-eyebrow{font:700 10px Arial,sans-serif;letter-spacing:2px;color:#6f9169;margin-bottom:9px}
+.dialog h2{font-size:24px;letter-spacing:.8px;line-height:1.5;padding-right:22px}
+.dialog-intro{font-size:13px;line-height:1.9;color:#77806f;margin:9px 0 17px}
+.modal-panel{background:#f2f6ed;border-radius:13px;padding:15px 17px;margin:13px 0}
+.modal-panel h3{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.modal-panel h3 .icon{width:17px;height:17px}
+.modal-panel p,.modal-panel li{font-size:13px;line-height:1.9;color:#5d6c58;margin-top:5px}
+.modal-panel ul{padding-left:20px;margin:6px 0}
+.warm-panel{background:#faf3e3}
+.warm-panel p{color:#7f7048}
+.modal-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:20px}
+.detail-heading{display:flex;align-items:center;gap:16px}
+.detail-art{width:79px;height:70px;flex-shrink:0;background:#edf4e7;border-radius:15px;display:grid;place-items:center}
+.detail-heading .modal-eyebrow{margin:0 0 3px}
+
+/* Badges & Finish */
+.badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.badge-tile{padding:17px 5px 13px;background:#f4f5ef;border:1px solid #e3e7dc;border-radius:13px;text-align:center;position:relative;transition:transform .2s,box-shadow .2s}
+.badge-tile:hover{transform:translateY(-4px)}
+.badge-tile>.medal-svg{width:68px;height:76px;margin:auto;filter:grayscale(1);opacity:.3;transition:transform .25s}
+.badge-tile strong{display:block;font-size:12px;margin:9px 0 5px}
+.badge-tile small{display:block;font-size:9px;color:#949b8e;line-height:1.6}
+.badge-tile.earned{background:linear-gradient(135deg,#fff9e7,#f8f0d7);border-color:#e7d7a8}
+.badge-tile.earned>.medal-svg{filter:none;opacity:1}
+.badge-tile.earned:hover>.medal-svg{transform:rotate(-7deg) scale(1.06)}
+.badge-tile.earned small{color:#9c7d36}
+.collection-summary{display:flex;align-items:center;justify-content:space-between;border-radius:11px;background:#f0f5e9;padding:13px 14px;margin:17px 0 0;color:#789367;font-size:11px}
+.collection-summary b{font:800 15px Arial;color:#537f43}
+.badge-detail-art>.medal-svg{width:106px;height:118px;margin:7px auto 17px}
+.badge-detail-art{text-align:center}
+.badge-detail-art h2{padding:0}
+.finish-trophy{width:104px;height:114px;margin:0 auto 8px;filter:drop-shadow(0 7px 9px #b8994922);animation:badge-reveal .7s ease both}
+.finished-game{text-align:center;padding:8px 4px}
+.finished-game h3{font-size:25px;margin:6px 0}
+.finished-game>p{color:var(--muted);line-height:1.85;font-size:13px}
+.finish-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:370px;margin:16px auto}
+.finish-stats>span{border:1px solid #e0e8d5;border-radius:12px;background:#f4f8ee;padding:11px 5px;font-size:10px;color:#879579}
+.finish-stats b{display:block;font:800 22px/1.3 Arial;color:#567b42;margin-bottom:3px}
+.earned-strip{display:flex;align-items:center;justify-content:center;gap:16px;margin:14px 0}
+.earned-strip button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;color:#8b805b;transition:transform .2s}
+.earned-strip button:hover{transform:translateY(-4px)}
+.earned-strip .medal-svg{width:44px;height:49px}
+.finished-game .modal-actions{justify-content:center}
+.sim-note{font-size:11px;line-height:1.85;color:#8c9386;margin:12px 0 0;text-align:center}
+.final-reward{text-align:center}
+.final-reward h2{padding:0;font-size:27px}
+.final-reward>.modal-eyebrow{color:#aa8a3c}
+.souvenir-preview{display:flex;align-items:center;gap:14px;text-align:left;border:1px solid #e5d6ad;border-radius:14px;background:linear-gradient(125deg,#fffae8,#f8f0d5);padding:15px;margin-top:15px}
+.souvenir-preview>.icon{width:35px;height:35px;color:#ae8b3d;flex-shrink:0}
+.souvenir-preview strong{font-size:13px;display:block;color:#8d753a}
+.souvenir-preview p{font-size:11px;color:#9d8b60;line-height:1.8;margin-top:4px}
+.final-reward .modal-actions{justify-content:center}
+.final-reward .primary{flex:1}
+
+/* Toast & Confetti */
+.toast{position:fixed;z-index:220;left:50%;bottom:26px;transform:translate(-50%,15px);opacity:0;display:flex;align-items:center;gap:9px;width:max-content;max-width:calc(100% - 32px);background:#2f4c3eef;color:#fff9e8;border:1px solid #6b856c;border-radius:13px;box-shadow:0 8px 30px #25433026;padding:13px 18px;font-size:12px;line-height:1.7;pointer-events:none;transition:opacity .22s,transform .22s;backdrop-filter:blur(8px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast .icon{width:18px;height:18px;color:#ecd290}
+.confetti-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:200;pointer-events:none}
+.soft-shake{animation:soft-shake .33s ease}
+
+/* Animations */
+@keyframes mascot-bob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+@keyframes shadow-breathe{0%,100%{transform:scaleX(1);opacity:.28}50%{transform:scaleX(.91);opacity:.2}}
+@keyframes mascot-cheer{0%,100%{transform:translateY(0)}28%{transform:translateY(-19px) rotate(-5deg)}55%{transform:translateY(0) rotate(3deg)}76%{transform:translateY(-7px) rotate(-2deg)}}
+@keyframes twinkle{0%,100%{opacity:.65;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes pulse-ring{0%,100%{box-shadow:0 0 0 0 rgba(214,150,60,.45)}50%{box-shadow:0 0 0 8px rgba(214,150,60,0)}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes pop-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes mission-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes badge-reveal{0%{opacity:0;transform:translateY(15px) scale(.65) rotate(-12deg)}65%{opacity:1;transform:translateY(-5px) scale(1.08) rotate(4deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0deg)}}
+@keyframes soft-shake{0%,100%{translate:0}25%{translate:-4px}75%{translate:4px}}
+@keyframes bleed-drip{0%,100%{transform:translateY(0) scale(1);opacity:.85}50%{transform:translateY(6px) scale(1.08);opacity:.5}}
+@keyframes bleed-pulse{0%,100%{transform:scale(.85);opacity:.9}45%{transform:scale(1.35);opacity:.35}}
+
+/* Responsive */
+@media(max-width:1100px){
+  .wrap{width:calc(100% - 48px)}
+  .hero-companion{right:5%;width:300px}
+  .companion-speech{right:-25px;max-width:145px;font-size:11px}
+  .game-layout{grid-template-columns:minmax(0,2.3fr) minmax(235px,1fr);gap:16px}
+  .knowledge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:800px){
+  .wrap{width:calc(100% - 34px)}
+  .hero-copy{max-width:66%;padding:24px}
+  .hero-companion{width:255px;right:-4px}
+  .companion-speech{display:none}
+  .game-layout{grid-template-columns:minmax(0,1fr)}
+  aside{display:grid;grid-template-columns:1.45fr 1fr;gap:14px}
+  .assess-grid,.gather-layout{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .wrap{width:calc(100% - 26px)}
+  .mobile-nav-button{display:grid}
+  .main-nav{display:none;position:absolute;left:13px;right:13px;top:64px;height:auto;padding:8px;background:#fffefa;border:1px solid var(--line);border-radius:13px;box-shadow:0 9px 30px #203e271a;gap:3px}
+  .main-nav.open{display:flex;flex-direction:column}
+  .nav-item{padding:11px 12px;justify-content:flex-start}
+  .hero-copy{max-width:100%;padding:20px 18px}
+  .hero-copy>p,.hero-meta,.hero-actions{max-width:65%}
+  .hero-companion{width:170px;right:-12px}
+  aside{grid-template-columns:1fr}
+  .knowledge-grid,.ppe-grid,.handoff-cards{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="i-game" viewBox="0 0 24 24"><path d="M7.5 6.5h9c2.1 0 3.6 1.6 4.1 3.7l1.1 6c.5 2.8-2.2 4.2-4.1 2.1L15 15.5H9l-2.6 2.8c-1.9 2.1-4.6.7-4.1-2.1l1.1-6c.5-2.1 2-3.7 4.1-3.7Z"/><path d="M6 10.8h4.8m-2.4-2.4v4.8"/><circle cx="16" cy="10" r=".7" fill="currentColor"/><circle cx="18.5" cy="12.4" r=".7" fill="currentColor"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.3C8.6 4 5.1 4.3 2.5 5v14c3-.8 6.2-1.1 9.5 1 3.3-2.1 6.5-1.8 9.5-1V5c-2.6-.7-6.1-1-9.5 1.3Zm0 0V20"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.1"/></symbol>
+<symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="m7.7 14-2 7 4-1.8 2 2.8 1-6.5m2.7-1.5 2.8 7-4.1-1.8"/><path d="m12 5.6 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3L8.7 8l2.3-.3Z" stroke-width="1.2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v6l4 2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 3.5v6c0 5.1-4.5 8.8-8 10.5-3.5-1.7-8-5.4-8-10.5v-6Z"/><path d="m8.5 12 2.4 2.5 4.8-5"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V3.2c5-3 8.6 3.7 15 .8v10c-6.4 2.8-10-3.7-15-.8"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M8.5 16c0-2.7-3-3.2-3-7.3a6.5 6.5 0 0 1 13 0c0 4.1-3 4.6-3 7.3Z"/><path d="M9 19h6m-5 2.5h4M12 15v-4l-2-2m2 2 2-2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10" width="13" height="11" rx="2"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 14V5a1.5 1.5 0 0 1 3 0v7-9a1.5 1.5 0 0 1 3 0v9-7a1.5 1.5 0 0 1 3 0v8-4a1.5 1.5 0 0 1 3 0v7c0 8-10 9-13 3l-3-5c-1.4-2.3 1.1-3.8 2.6-2Z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21S2 15.2 2 8.2C2 2.8 9 1.4 12 6c3-4.6 10-3.2 10 2.2 0 7-10 12.8-10 12.8Z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.5 2.9 5.9 6.5 1-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-1Z"/></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/><path d="M20 2v4m-2-2h4M3 18v4m-2-2h4"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5Z"/><path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="i-volume-off" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5Z"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+<symbol id="i-vibe" viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3 8v8M21 8v8"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M19 10a7.5 7.5 0 0 0-13-5L3 8m2 6a7.5 7.5 0 0 0 13 5l3-3"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+<symbol id="brand-kit" viewBox="0 0 48 48"><path d="M17 12V7q0-3 3-3h9q3 0 3 3v6" fill="none" stroke="#425f45" stroke-width="3.3"/><rect x="4" y="12" width="40" height="32" rx="8" fill="#e79d6b" stroke="#48634c" stroke-width="2"/><path d="M5 20q19 4 38 0" fill="none" stroke="#b87b50" stroke-width="1.5"/><path d="M20 18h8v7h7v8h-7v7h-8v-7h-7v-8h7Z" fill="#fff6d6" transform="translate(4 3) scale(.83)"/><path d="M9 31v5q0 3 3 3" stroke="#f7c8a1" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="art-pressure" viewBox="0 0 100 65"><ellipse cx="49" cy="55" rx="36" ry="4" fill="#d4dfcb"/><g stroke="#566e57" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m16 43 40-9 29 12-39 12-30-10Z" fill="#f4f1dc"/><path d="m26 44 27-7 21 8-28 8Z" fill="#e5e9d5"/><path d="m26 20 13-6 13 9 13 3c4 1 3 5 0 5l-11-2 16 6c3 1 2 5-2 4l-18-5 15 6c3 1 1 5-2 4l-17-6 12 6c3 2 1 5-2 3l-17-7-12-9-7-4Z" fill="#eac7a3"/><path d="m22 14 14 10-8 12-16-10Z" fill="#77a68f"/><path d="M56 8v9m-4-4 4 4 4-4m14 0v10m-4-4 4 4 4-4" stroke="#739963" stroke-width="2.5" fill="none"/></g></symbol>
+<symbol id="art-pack" viewBox="0 0 100 65"><ellipse cx="50" cy="55" rx="37" ry="4" fill="#e7ddc9"/><g stroke="#8d7c5c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="m15 40 30-7 29 11-30 11-29-10Z" fill="#efead4"/><path d="M50 13c19 6 21 28 8 32l-12 4-13-30Z" fill="#f1e8d0"/><ellipse cx="40" cy="32" rx="13" ry="19" transform="rotate(-25 40 32)" fill="#fff9e9"/><ellipse cx="40" cy="32" rx="4" ry="7" transform="rotate(-25 40 32)" fill="#ddcfb4"/><path d="M46 49c15 2 13-14 25-14l12 6c-12 0-12 18-29 16l-11-4Z" fill="#fff9e9"/></g></symbol>
+<symbol id="art-tour" viewBox="0 0 100 65"><ellipse cx="51" cy="55" rx="35" ry="4" fill="#d7e1df"/><g stroke="#465b5b" stroke-width="1.7" stroke-linejoin="round"><path d="M21 33c-6-7 7-15 22-13l31 8c13 5 10 17-2 22-14 7-36 5-47-2Z" fill="#758d88"/><path d="M23 31c2-7 10-9 20-7l26 6c9 3 10 8 0 12-12 6-32 2-44-5Z" fill="#c3d2ca"/><path d="m33 10 2-5 34 11-2 5Z" fill="#6d8a84"/><path d="m32 8 3-5 5 2-2 6Zm32 7 3-5 6 2-2 7Z" fill="#e6a265"/></g></symbol>
+<symbol id="award-medal" viewBox="0 0 90 100"><path d="m28 55-9 37 15-7 9 10 7-37m5-3 15 34-15-4-6 10-9-36" fill="var(--badge-ribbon,#78a88a)" stroke="#536f50" stroke-width="2"/><path d="m45 3 8 4 9 1 5 7 8 5 1 9 4 8-4 8-1 9-8 5-5 7-9 1-8 4-8-4-9-1-5-7-8-5-1-9-4-8 4-8 1-9 8-5 5-7 9-1Z" fill="#efbd5d" stroke="#a58040" stroke-width="2"/><circle cx="45" cy="37" r="25" fill="var(--badge-light,#ffe1a0)" stroke="#c99b4c" stroke-width="2"/></symbol>
+<symbol id="award-trophy" viewBox="0 0 120 130"><ellipse cx="60" cy="120" rx="39" ry="5" fill="#e2dcc3"/><g stroke="#94783e" stroke-width="2.2" stroke-linejoin="round"><path d="M35 27H18v17q0 19 24 20m43-37h17v17q0 19-24 20" fill="#f0ce7b"/><path d="M34 18h52v34q-1 24-26 31-25-7-26-31Z" fill="#f1c26b"/><path d="M53 81v17h14V81m-24 18h34v10H43Z" fill="#dca85b"/><rect x="33" y="108" width="54" height="12" rx="4" fill="#84a779" stroke="#56774e"/><path d="m60 32 5.5 10.5 12 2-8.5 8.5 2 12L60 59.5 49 65l2-12-8.5-8.5 12-2Z" fill="#e4a556"/></g></symbol>
+</defs>
+</svg>
+
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="#top" aria-label="急救小隊首頁"><svg class="brand-mark" aria-hidden="true"><use href="#brand-kit"/></svg><div><div class="brand-name">急救小隊</div><small>FIRST AID CLUB</small></div></a>
+<nav class="main-nav" id="mainNav" aria-label="主要導覽">
+<a class="nav-item active" id="navGame" href="#game" aria-current="location"><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg>情境闖關</a>
+<a class="nav-item" id="navKnowledge" href="#knowledge"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>止血知識庫</a>
+<button class="nav-item" id="eventButton"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>活動說明</button>
+</nav>
+<div class="header-tools">
+<button class="sound-button" id="soundButton" aria-label="開啟遊戲音效" title="遊戲音效（預設關閉）" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-volume-off"/></svg></button>
+<button class="vibe-button" id="vibeButton" aria-label="開啟震動回饋" title="手機震動回饋（預設開啟）" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-vibe"/></svg></button>
+<button class="badges-button" id="badgeButton"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>我的徽章<span class="badge-count" id="headerBadgeCount" aria-label="已獲得 0 枚徽章">0</span></button>
+<button class="mobile-nav-button" id="menuButton" aria-label="開啟導覽選單" aria-controls="mainNav" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+</div>
+</div>
+</header>
+
+<main class="wrap" id="top">
+<section class="hero" aria-labelledby="heroTitle">
+<svg class="hero-landscape" viewBox="0 0 1280 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="1280" height="300" fill="#e3efdf"/>
+<g fill="#f8faf0"><path d="M575 63q-5-13 9-16 1-13 14-12 10 0 13 10 16-5 19 9 11 0 13 9Z"/><path d="M1058 43q0-9 11-10 3-12 15-11 13 1 15 13 13-3 17 8Z"/></g>
+<path d="M0 246q124-43 253-7 153 50 305-4 139-51 250-37 118 13 238-41 135-61 234-66v209H0Z" fill="#d1e3c9"/>
+<path d="M0 244q114-13 208 22 138 41 287-6 160-54 291-29 84 16 185-19 156-70 309-53v141H0Z" fill="#bcd6b1"/>
+<path d="M0 284q149-41 322-4 147 27 314 8 147-17 231-4 192 34 413-34v50H0Z" fill="#c5d9ad"/>
+</svg>
+<div class="hero-copy">
+<div class="eyebrow-pill"><span class="dot"></span>衛保組 × 校園捐血活動</div>
+<h1 id="heroTitle">止血<span class="hero-title-accent">小英雄</span><svg class="title-rays" viewBox="0 0 29 33" aria-hidden="true"><g fill="none" stroke="#c69a4f" stroke-width="3.5" stroke-linecap="round"><path d="m4 12 3-8m6 15 9-8m-5 17 8-2"/></g></svg></h1>
+<p>從穩住呼吸、確認安全、呼救分工到就地取材直接加壓，<br>完整體驗校園緊急應變的每一步！</p>
+<div class="hero-meta"><span><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg>3 個實境救援任務</span><span><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>約 3–5 分鐘</span><span><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>無血腥・不倒數</span></div>
+<div class="hero-actions"><button class="primary" id="startAdventure">開始我的救援 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><small><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg>通關解鎖救援報告與紀念卡</small></div>
+</div>
+<div class="hero-companion" id="heroCompanion">
+<div class="companion-speech"><small>YOUR RESCUE BUDDY</small><span id="heroSpeech">準備好了嗎？<br>先穩住呼吸，我陪你！</span></div>
+<button class="mascot-button" id="mascotButton" aria-label="和小隊長擊掌，聽一句鼓勵">
+<svg class="companion-character" viewBox="0 0 330 270" aria-hidden="true">
+<ellipse class="mascot-shadow" cx="174" cy="233" rx="96" ry="8" fill="#73966a" opacity=".28"/>
+<g class="mascot-bob">
+<g transform="translate(166 131) rotate(-7)" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#355846" stroke-width="3"><path d="M-35 58q0 18-7 30l-8 4 2 7 14 0q12-13 13-39Z" fill="#456b51"/><path d="M38 58q7 19 18 23l8-4 6 7-9 12q-21-4-34-31Z" fill="#456b51"/><path d="M-42 86c-11-2-22 3-24 11-2 5 3 7 10 7l23-1q5-3 3-10Z" fill="#315b44"/><path d="M56 81c1-8 8-13 14-12 7 3 4 13-1 21l-7 8q-7-1-11-8Z" fill="#315b44"/></g>
+<path d="M-82-14q-17 8-26-11l-7-17" fill="none" stroke="#365e46" stroke-width="11"/>
+<g transform="translate(-116 -45) rotate(-17)" fill="#fff8df" stroke="#4b6a4d" stroke-width="2.7"><path d="M-5 10c-8-4-16-13-13-16 3-4 7 0 11 3-4-9-8-17-3-19 4-2 7 7 9 12-1-10-2-18 3-18 5 0 4 13 5 17 2-6 3-13 7-12 5 2 0 17-1 23 7-7 12-6 12-1 0 5-12 18-21 17Z"/></g>
+<path d="M78 9q18 12 18 28" fill="none" stroke="#365e46" stroke-width="11"/><path d="M90 33q9-5 15 0l3 8q5 12-4 14-9 3-14-6-7-1-6-7 1-6 6-9Z" fill="#fff8df" stroke="#496647" stroke-width="2.6"/>
+<path d="M-38-53v-18q0-13 13-15h53q14 0 14 15v18H29v-16q0-4-5-4h-45q-4 0-4 4v16Z" fill="#739b72" stroke="#3d644a" stroke-width="3.2"/>
+<path d="m-71-58 138 0q17 0 20 15l3 86q1 18-17 21l-133 2q-18-1-19-17l-3-90q0-13 11-17Z" fill="#e0b780" stroke="#496548" stroke-width="3.5"/>
+<rect x="-84" y="-61" width="160" height="122" rx="18" fill="#fff5d9" stroke="#496548" stroke-width="3.5"/>
+<path d="M-82-42q0-17 17-17H57q17 0 17 17v13H-82Z" fill="#eaa166"/><path d="M-81-30H74" stroke="#b2754e" stroke-width="2.2"/>
+<path d="M-17-19H0v13h13v17H0v13h-17V11h-14V-6h14Z" fill="#e88c62" stroke="#bb7753" stroke-width="1.3"/>
+<path d="M-56 24q5-7 11 0m72-1q5-7 11 0" stroke="#355643" stroke-width="4" fill="none"/>
+<ellipse cx="-54" cy="32" rx="9" ry="4.5" fill="#efb69a"/><ellipse cx="40" cy="31" rx="9" ry="4.5" fill="#efb69a"/>
+<path d="M-18 32q10 4 21-1-2 14-11 14-9 0-10-13Z" fill="#4f6044" stroke="#43553e" stroke-width="1.8"/>
+</g>
+</g>
+</svg>
+<span class="highfive-label"><svg class="icon" aria-hidden="true"><use href="#i-hand"/></svg>點我，和小隊長擊掌</span>
+</button>
+</div>
+</section>
+
+<section id="game" aria-labelledby="gameHeading">
+<div class="section-heading"><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="#i-game"/></svg></span><h2 id="gameHeading">情境闖關</h2><p class="section-caption">穩住自己、確認安全、呼救分工，一步一步守護傷者。</p><span class="section-code">MISSION ZONE</span></div>
+<div class="game-layout">
+<article class="card game-card" id="gameCard" tabindex="-1"><noscript><h3>開啟 JavaScript，開始互動冒險</h3><p>本遊戲需要 JavaScript 才能運作。本頁僅供急救觀念學習；遇到大量出血，請立即撥打 119。</p></noscript></article>
+<aside aria-label="闖關輔助資訊">
+<section class="card progress-card">
+<h3 class="card-title"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg>我的冒險進度</h3>
+<div class="rank-row"><span class="rank-orb" id="rankOrb"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><div><small>你的救援等級</small><span class="rank-name" id="rankName">救援見習生</span></div></div>
+<div class="progress-caption"><span>救援經驗</span><span class="xp-counter"><b id="xpCount">0</b> / 300 XP</span></div>
+<div class="xp-track" id="xpTrack" role="progressbar" aria-label="救援經驗" aria-valuemin="0" aria-valuemax="300" aria-valuenow="0"><div class="xp-fill" id="xpFill"></div></div>
+<div class="progress-caption route-caption"><span>闖關路線</span><span class="counter"><b id="completedCount">0</b> / 3</span></div>
+<div class="progress-list" id="progressList"></div>
+<button class="mini-reward" id="miniReward" aria-label="查看下一個任務獎勵"></button>
+</section>
+<section class="tip-card"><h3 class="tip-heading"><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg>小隊長提醒</h3><p id="tipText">幫助別人前，先確認現場安全。<br>保護好自己，才能安心幫助他人！</p></section>
+</aside>
+</div>
+</section>
+
+<section class="knowledge-section" id="knowledge" aria-labelledby="knowledgeHeading">
+<div class="section-heading"><span class="section-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span><h2 id="knowledgeHeading">止血知識庫</h2><p class="section-caption">隨時補給，再出發也不遲。</p><span class="section-code">FIELD GUIDE</span></div>
+<div class="knowledge-grid" id="knowledgeGrid"></div>
+</section>
+<p class="safety-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>本遊戲僅供急救觀念學習，不取代實作訓練。互動請僅在螢幕上進行。遇到大量出血，請立即撥打 119，並聽從派遣員指示。</p>
+</main>
+
+<footer><div class="wrap footer-inner"><div class="footer-brand"><svg aria-hidden="true"><use href="#brand-kit"/></svg>急救小隊 <span>・</span> 校園急救學習站</div><span>衛保組校園捐血活動　／　止血體驗攤位</span></div></footer>
+
+<div class="dialog-overlay" id="overlay" hidden>
+<section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" tabindex="-1">
+<button class="close-dialog" id="closeDialog" aria-label="關閉視窗"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+<div id="dialogContent"></div>
+</section>
+</div>
+<canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true" hidden></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="sr-only" id="liveAnnouncement" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const icon = (name, cls = '') => `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const art = name => `<svg class="option-art" viewBox="0 0 100 65" aria-hidden="true"><use href="#art-${name}"/></svg>`;
+const coachAvatar = () => `<svg class="coach-avatar" aria-hidden="true"><use href="#brand-kit"/></svg>`;
+const medal = (i = 2) => {
+  const ribbons = ['#7fa887', '#d39b6a', '#80a3a0'];
+  const lights = ['#edf2ce', '#ffe2ab', '#e0edda'];
+  const glyphs = ['hand', 'layers', 'shield'];
+  return `<svg class="medal-svg" viewBox="0 0 90 100" style="--badge-ribbon:${ribbons[i]};--badge-light:${lights[i]}" aria-hidden="true"><use href="#award-medal"/><use href="#i-${glyphs[i]}" x="31" y="22" width="28" height="28" fill="none" stroke="#797544" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+};
+const trophy = () => `<svg class="finish-trophy" viewBox="0 0 120 130" aria-hidden="true"><use href="#award-trophy"/></svg>`;
+
+/* =========================================================
+   知識庫資料
+========================================================= */
+const knowledgeNotes = [
+  {
+    title:'直接加壓止血', art:'pressure', short:'一般人最先能做的核心止血處置。',
+    when:'適用於多數外傷出血，包含一般滲出或持續流出的傷口。大量出血請同步撥打 119 並聽從派遣員指示。',
+    how:'先確認現場安全，戴上手套或用乾淨塑膠袋隔絕體液。用乾淨紗布、毛巾或 T 恤完全覆蓋傷口，雙手交疊持續穩定加壓。',
+    note:'中途不要掀開紗布查看！若布料浸透，直接再疊一層新的繼續壓；若有異物刺入，不要拔除或直接壓在異物上，改在周圍加壓。'
+  },
+  {
+    title:'用具與替代品', art:'pack', short:'手邊沒有急救箱時，怎麼就地取材？',
+    when:'現場臨時沒有無菌紗布與醫用手套時，可依「乾淨、吸水性好、不掉屑」原則就地取材。',
+    how:'',
+    table:[
+      ['任務需求','標準急救用具','可行的臨時替代品','避免使用（原因）'],
+      ['手部隔絕防護','拋棄式醫用手套','乾淨塑膠袋、保鮮膜','徒手直接接觸大量體液'],
+      ['覆蓋加壓敷料','無菌紗布墊、彈性繃帶','乾淨毛巾、純棉 T 恤、手帕','衛生紙／面紙（遇濕碎裂沾黏傷口）'],
+      ['固定包紮','三角巾、彈性繃帶','乾淨長布條、領帶、圍巾','細繩、橡皮筋、鐵絲（易勒傷組織）']
+    ],
+    note:'先拿手邊最乾淨的布料立刻壓住傷口，再請旁人去拿急救箱與 AED，不要為了找完美工具而延誤加壓！'
+  },
+  {
+    title:'填塞加壓止血', art:'pack', short:'受訓者針對深部交界處傷口的處置。',
+    when:'【受訓者情境】深而嚴重的傷口（如鼠蹊部、腋下等四肢與軀幹交界處），表面加壓不足且無法使用止血帶時。',
+    how:'立即請人撥打 119。受過實作訓練者可使用止血紗布或捲軸紗布填塞傷口內部，再持續雙手直接加壓直到救護人員接手。',
+    note:'未受訓者路線：不要自行探查或填塞傷口！請持續在表面直接加壓，並聽從 119 派遣員指示。胸腔、腹腔傷口亦不可填塞。'
+  },
+  {
+    title:'止血帶止血', art:'tour', short:'四肢危及生命大量出血時的受訓處置。',
+    when:'【受訓者情境】手臂或腿部出現噴出或大量湧出的危及生命出血，直接加壓仍無法控制時。',
+    how:'立即呼叫 119。受訓者依訓練使用合格商用止血帶綁在傷口近心端（避開關節），旋緊至出血停止，並記錄放置時間交接給救護人員。',
+    note:'【急造止血帶說明】僅在沒有商用止血帶、且依受訓知識或 119 派遣員明確指示的最後手段才考慮（需使用寬布條與堅固絞棒，絕不用細繩或鐵絲）。使用止血帶後絕不自行鬆開，且切勿在人身上練習！'
+  }
+];
+
+/* =========================================================
+   關卡與步驟資料結構（取消第X章字眼，前三步濃縮為「前置步驟」）
+========================================================= */
+const STAGE_LABELS = {
+  prep:'前置準備',
+  quickcheck:'前置確認',
+  assess:'判斷出血',
+  gather:'就地取材',
+  control:'止血處置',
+  comfort:'照顧傷者',
+  handoff:'交接'
+};
+
+const missions = [
+  {
+    id:'dorm-glass',
+    title:'宿舍的玻璃杯',
+    place:'生活情境・無急救箱',
+    trainedOnly:false,
+    award:'守護新星',
+    tip:'先確認地上沒有碎玻璃，套上塑膠袋保護雙手，用乾淨毛巾蓋住傷口持續加壓！',
+    casualty:{
+      name:'室友小宇',
+      wound:'前臂玻璃割傷',
+      flowType:'steady',
+      quoteCalm:'「好險你來幫我，我照著你的節奏慢慢呼吸…」',
+      quoteTense:'「嘶…玻璃杯破了，前臂一直在流血，我有點頭暈…」'
+    },
+    stages:[
+      {
+        type:'prep',
+        title:'前置步驟：穩住自己・確認安全・呼救分工',
+        prompt:'宿舍書桌旁的玻璃杯摔破，小宇前臂割傷流血。先深呼吸穩住自己，點出地上碎玻璃、套上塑膠袋防護，並指定同學撥打 119！',
+        coach:'把「穩住呼吸 → 確認環境與防護 → 指定旁人撥打 119」一次到位，就能安全進入止血！',
+        hint:'先點呼吸鈕（或按略過），接著在插畫上點「地上碎玻璃」、選「乾淨塑膠袋套手」，最後選出指定呼救句。',
+        hazards:[
+          {id:'glass', label:'地上碎玻璃', x:46, y:74, desc:'已標記地上碎玻璃！提醒小宇與旁人避開，避免二次割傷。'}
+        ],
+        ppeOptions:[
+          {id:'bag', name:'乾淨塑膠袋套手', ok:true, note:'太棒了！現場沒有醫用手套時，乾淨塑膠袋能有效隔絕體液。'},
+          {id:'bare', name:'直接徒手觸碰', ok:false, note:'徒手可能接觸體液或被細小玻璃劃傷，先套上乾淨塑膠袋吧！'},
+          {id:'tissue-hand', name:'拿幾張衛生紙墊手', ok:false, note:'衛生紙一沾濕就會破掉，無法隔絕體液。試試看塑膠袋！'}
+        ],
+        scripts:[
+          '「隨便哪個人快點去幫忙一下好不好！」',
+          '「穿藍衣服的阿哲，請你打 119 說宿舍三樓有人前臂割傷流血；小芸請幫我去拿急救箱／AED！」',
+          '「小宇你自己先打電話叫救護車，我去樓下等你。」'
+        ],
+        correctScript:1
+      },
+      {
+        type:'assess',
+        title:'判斷出血狀況',
+        prompt:'用放大鏡檢視傷口的四個線索，判斷這次屬於「一般出血」還是「危及生命的大量出血」。',
+        coach:'看看出血的量、流速、位置，還有傷口裡有沒有卡著玻璃碎片！',
+        hint:'點完四個線索後，這題是「持續流出但不噴出、無異物刺入」，屬於一般出血，但仍要持續加壓並等 119 評估。',
+        flowType:'steady',
+        clues:[
+          {id:'amount', title:'出血量', detail:'前臂布料已沾濕一塊，仍在滲流'},
+          {id:'flow', title:'流動型態', detail:'持續穩定流出，但沒有高壓噴出'},
+          {id:'loc', title:'傷口位置', detail:'左前臂外側，非頸部或軀幹交界'},
+          {id:'foreign', title:'有無異物', detail:'傷口內未見大塊玻璃刺入'}
+        ],
+        correctSeverity:'normal',
+        severityExplain:'判斷正確！傷口持續流出但不噴出、無異物刺入，可立即以乾淨布料「直接加壓止血」；同時已請人撥打 119，聽從派遣員指示。'
+      },
+      {
+        type:'gather',
+        title:'就地取材先壓住',
+        prompt:'急救箱還沒送到！先把手邊最合適的布料拖到傷口開始壓，再把其他可用物品放進救援托盤。',
+        coach:'衛生紙遇濕會碎裂沾黏傷口，細繩容易勒傷血管，這兩樣不能選喔！',
+        hint:'先把「乾淨毛巾」拖到傷口覆蓋，再把「乾淨 T 恤」和「塑膠袋」選進托盤。',
+        primaryItem:'towel',
+        items:[
+          {id:'towel', name:'乾淨毛巾', kind:'cover', ok:true, reason:'吸水性佳、厚實且不掉屑，非常適合覆蓋傷口加壓！'},
+          {id:'shirt', name:'乾淨純棉 T 恤', kind:'tray', ok:true, reason:'可作為備用加壓墊或折疊加疊在浸透的毛巾上。'},
+          {id:'bag', name:'乾淨塑膠袋', kind:'tray', ok:true, reason:'可套手防護或隔絕體液，放進救援托盤備用！'},
+          {id:'tissue', name:'抽取式衛生紙', kind:'bad', ok:false, reason:'衛生紙遇血水會碎裂並沾黏在傷口上，反而增加清創困難！'},
+          {id:'string', name:'細尼龍繩', kind:'bad', ok:false, reason:'細繩接觸面積太小，容易割傷皮膚與神經組織，不可用來綁紮！'}
+        ]
+      },
+      {
+        type:'control',
+        mode:'pressure',
+        usingImprovised:true,
+        title:'直接加壓止血',
+        prompt:'撥開袖口，確認毛巾完全蓋住傷口後，雙手持續穩定加壓！用毛巾等替代品時，需要稍微穩固一點的力道。',
+        coach:'中途如果有人問「要不要掀開看看？」，千萬不要掀開，否則剛凝結的血塊會被扯掉！',
+        hint:'滑鼠按住傷口、觸控雙指按住，或按住空白鍵，讓力道保持在綠色區間；浸透時把新布料疊上去。'
+      },
+      {
+        type:'comfort',
+        title:'持續加壓並照顧傷者',
+        prompt:'加壓不能中斷！一邊穩住雙手，一邊安撫小宇的情緒並預防失溫。',
+        coach:'失血與緊張容易讓傷者發冷、焦慮；溫和說明現況，且不要給傷者吃喝喔！',
+        hint:'選「自我介紹並說明正在加壓、引導慢呼吸」，再請旁人拿外套幫小宇保暖。',
+        speechOptions:[
+          '「小宇別怕，我是同層的室友，我正用乾淨毛巾幫你壓住傷口，阿哲已經打 119 了，跟我一起慢慢吸氣、吐氣。」',
+          '「你流好多血喔，會不會昏倒？快喝一口熱水壓壓驚！」',
+          '「完全沒事啦，小傷而已，等一下我自己幫你把毛巾拿開看看。」'
+        ],
+        correctSpeech:0,
+        warmthLabel:'請旁人拿外套蓋在小宇身上保暖'
+      },
+      {
+        type:'handoff',
+        title:'救護人員到場交接',
+        prompt:'救護人員抵達宿舍了！依序交出三張關鍵資訊卡，完成交接後別忘了照顧自己。',
+        coach:'清楚交接「發生什麼事、傷在哪裡、做了什麼」，能幫救護人員省下寶貴時間！',
+        hint:'依序點擊 ① 發生什麼事 → ② 傷在哪裡 → ③ 做了什麼。',
+        cards:[
+          {step:1, label:'① 發生什麼事', text:'約 5 分鐘前玻璃杯破裂割傷，無大塊異物刺入'},
+          {step:2, label:'② 傷在哪裡', text:'左前臂外側割傷，傷者意識清楚'},
+          {step:3, label:'③ 做了什麼', text:'已套塑膠袋防護，用毛巾持續直接加壓並疊加第二層，未鬆開'}
+        ]
+      }
+    ],
+    report:{
+      goodThree:[
+        '先確認地上碎玻璃並套上乾淨塑膠袋防護，保護自己不受傷。',
+        '明確指定旁人撥打 119 與拿急救箱／AED，分工清楚有效率。',
+        '用乾淨毛巾完全覆蓋傷口持續加壓，沒有給傷者飲食，也記得保暖與交接。'
+      ],
+      improveTip:'真實情境中，只要布料浸透就直接往上疊加新布料，並持續加壓直到救護人員接手，千萬別因好奇掀開查看。'
+    }
+  },
+  {
+    id:'garden-deep',
+    title:'園藝角的深部傷口',
+    place:'受訓者情境・交界處出血',
+    trainedOnly:true,
+    award:'沉著救援者',
+    tip:'大量出血請撥 119、聽派遣員指示！填塞需受過實作訓練，未受訓者請持續直接加壓。',
+    casualty:{
+      name:'園藝志工陳伯伯',
+      wound:'大腿根部深部割傷',
+      flowType:'spurt',
+      quoteCalm:'「謝謝你們這麼冷靜，119 救護車快到了…」',
+      quoteTense:'「工具滑掉割到大腿根部…血湧得好快，衣服都濕透了…」'
+    },
+    stages:[
+      {
+        type:'quickcheck',
+        title:'前置步驟：快速安全與呼救確認',
+        prompt:'【前置安全與呼救】園藝角工具已移開、雙手已戴手套，且已指定同學撥打 119 並拿急救箱。確認這三項前提後立刻評估出血！',
+        coach:'面對大量出血，先確認環境無危險、手部有防護、119 已啟動，就能立刻進入止血。',
+        hint:'勾選三項前置確認項目，點擊下一步。',
+        checks:[
+          '確認周圍園藝工具已移開，現場安全',
+          '已戴上醫用手套（或乾淨塑膠袋）隔離體液',
+          '已指定旁人撥打 119 並說明地點與大量出血'
+        ]
+      },
+      {
+        type:'assess',
+        title:'判斷出血狀況',
+        prompt:'檢視四個線索，判斷這是「一般出血」還是「危及生命的大量出血」。',
+        coach:'注意傷口位置在「大腿根部（交界處）」且呈湧出／噴出狀態！',
+        hint:'這是危及生命的大量出血，且位於無法使用止血帶的交界處。',
+        flowType:'spurt',
+        clues:[
+          {id:'amount', title:'出血量', detail:'短時間內大量湧出，迅速浸透褲管'},
+          {id:'flow', title:'流動型態', detail:'呈脈動噴出與大量湧出狀態'},
+          {id:'loc', title:'傷口位置', detail:'大腿根部（鼠蹊交界處），無法綁止血帶'},
+          {id:'foreign', title:'有無異物', detail:'深部撕裂傷口，無殘留異物'}
+        ],
+        correctSeverity:'severe',
+        severityExplain:'判斷正確！這是危及生命的大量出血，且在大腿根部交界處，止血帶無法綁在這麼高的位置。'
+      },
+      {
+        type:'gather',
+        title:'選擇止血路線與器材',
+        prompt:'急救箱已送到！本關為【受訓者情境】，你也可以切換體驗「未受訓者路線」。請先將主敷料放到傷口上。',
+        coach:'受訓者可用捲軸紗布填塞深部傷口後加壓；未受訓者則持續在表面直接加壓並聽 119 指示。',
+        hint:'把「止血／捲軸紗布」拖到傷口覆蓋，並把「無菌紗布墊」加入托盤。',
+        primaryItem:'roll-gauze',
+        items:[
+          {id:'roll-gauze', name:'捲軸／止血紗布', kind:'cover', ok:true, reason:'適合填塞深部交界處傷口（受訓者）或折疊加壓（未受訓者）。'},
+          {id:'pad', name:'厚無菌紗布墊', kind:'tray', ok:true, reason:'填塞或覆蓋後，疊在上方進行雙手持續直接加壓！'},
+          {id:'tour-no', name:'止血帶（此位置不適用）', kind:'bad', ok:false, reason:'大腿根部屬於軀幹交界處，止血帶無法有效綁紮。'},
+          {id:'tissue2', name:'衛生紙', kind:'bad', ok:false, reason:'遇大量出血會瞬間碎裂，不可使用。'}
+        ]
+      },
+      {
+        type:'control',
+        mode:'packing',
+        usingImprovised:false,
+        title:'填塞與直接加壓（含未受訓者路線）',
+        prompt:'可選擇「受訓者路線（填塞後持續加壓）」或「未受訓者路線（表面直接加壓＋聽從 119 指示）」。',
+        coach:'大量出血請撥 119、聽派遣員指示。未受訓者不要自行探查傷口，穩穩在表面加壓一樣能救命！',
+        hint:'依所選路線完成模擬後，維持雙手加壓在綠色區間。'
+      },
+      {
+        type:'comfort',
+        title:'安撫傷者與保暖',
+        prompt:'持續加壓同時，對陳伯伯說出安撫的話並請旁人協助保暖。',
+        coach:'大量失血容易迅速失溫，幫傷者蓋上外套並保持溝通能穩定生命徵象。',
+        hint:'選擇自我介紹並引導呼吸的安撫句，並點擊保暖。',
+        speechOptions:[
+          '「陳伯伯，我是急救小隊同學，我正用力幫您壓住傷口，119 已經在路上了，請看著我慢慢呼吸。」',
+          '「伯伯您流太多血了，趕快喝點運動飲料補充電解質！」',
+          '「我現在先放開手幫您把傷口擦乾淨看看有多深。」'
+        ],
+        correctSpeech:0,
+        warmthLabel:'請旁人拿外套為陳伯伯保暖'
+      },
+      {
+        type:'handoff',
+        title:'交接給 119 救護人員',
+        prompt:'救護人員抵達！依序交出三張關鍵資訊卡。',
+        coach:'清楚告知傷口在交界處、已進行填塞／直接加壓且未曾鬆開。',
+        hint:'依序點擊 ① → ② → ③ 資訊卡。',
+        cards:[
+          {step:1, label:'① 發生什麼事', text:'園藝修剪工具滑落割傷，初期呈大量湧出'},
+          {step:2, label:'② 傷在哪裡', text:'右側大腿根部深部傷口，傷者意識清楚'},
+          {step:3, label:'③ 做了什麼', text:'已戴手套執行填塞／表面直接加壓，持續穩定施壓未鬆開'}
+        ]
+      }
+    ],
+    report:{
+      goodThree:[
+        '迅速完成安全與 119 確認，並正確辨識危及生命的交界處大量出血。',
+        '區分受訓者（填塞＋加壓）與未受訓者（持續直接加壓＋聽 119 指示）路線。',
+        '全程維持加壓不鬆手，同時完成保暖與完整交接。'
+      ],
+      improveTip:'遇到交界處大量出血，切勿嘗試把止血帶硬綁在骨盆或鼠蹊部；保持穩定加壓並聽從 119 派遣員指示最安全。'
+    }
+  },
+  {
+    id:'bike-tourniquet',
+    title:'單車道的四肢大量出血',
+    place:'受訓者情境・商用止血帶',
+    trainedOnly:true,
+    award:'止血小英雄',
+    tip:'大量出血請撥 119、聽派遣員指示！使用商用止血帶要記錄時間，且絕不自行鬆開。',
+    casualty:{
+      name:'單車騎士小琳',
+      wound:'右小腿嚴重撕裂大量出血',
+      flowType:'spurt',
+      quoteCalm:'「有你們在旁邊陪我說話，我安心多了…」',
+      quoteTense:'「跌倒撞到護欄…小腿一直在噴血，好痛…」'
+    },
+    stages:[
+      {
+        type:'quickcheck',
+        title:'前置步驟：快速安全與呼救確認',
+        prompt:'【前置安全與呼救】單車道後方已放三角錐警示來車、雙手已戴手套，且已指定路人撥打 119 與取來急救箱。',
+        coach:'車道旁救援首重防止後方來車追撞，確認這三項後立即評估傷勢！',
+        hint:'勾選三項前置確認項目，點擊下一步。',
+        checks:[
+          '確認單車道後方已警示來車，現場安全',
+          '已戴上醫用手套做好體液隔離防護',
+          '已指定旁人撥打 119 並取來含商用止血帶的急救箱'
+        ]
+      },
+      {
+        type:'assess',
+        title:'判斷出血狀況',
+        prompt:'檢視四個線索，判斷這是「一般出血」還是「危及生命的大量出血」。',
+        coach:'小腿屬於四肢部位，且傷口呈噴出狀、直接加壓仍無法控制！',
+        hint:'四肢危及生命的大量出血，且直接加壓無效時，受訓者可使用商用止血帶。',
+        flowType:'spurt',
+        clues:[
+          {id:'amount', title:'出血量', detail:'地面已積成一灘，紗布瞬間浸透'},
+          {id:'flow', title:'流動型態', detail:'隨心跳節奏噴出，直接加壓仍止不住'},
+          {id:'loc', title:'傷口位置', detail:'右小腿（四肢部位），可綁紮止血帶'},
+          {id:'foreign', title:'有無異物', detail:'傷口無巨大異物阻擋綁紮位置'}
+        ],
+        correctSeverity:'severe',
+        severityExplain:'判斷正確！四肢出現危及生命的噴出性大量出血，且直接加壓無法控制，受訓者可立即使用合格商用止血帶。'
+      },
+      {
+        type:'gather',
+        title:'準備商用止血帶與紀錄筆',
+        prompt:'從急救箱挑選正確器材！把「合格商用止血帶」拖到傷肢準備區，並把「時間紀錄筆」放入托盤。',
+        coach:'細繩與鐵絲絕對不能當止血帶！急造止血帶僅在沒有商用止血帶且依訓練或 119 指示的最後手段（詳見知識庫）。',
+        hint:'先拖「合格商用止血帶」到傷肢區，再將「時間紀錄筆」與「無菌紗布」選入托盤。',
+        primaryItem:'tourniquet',
+        items:[
+          {id:'tourniquet', name:'合格商用止血帶', kind:'cover', ok:true, reason:'專為四肢大量出血設計，能安全、穩定阻斷動脈血流。'},
+          {id:'marker', name:'時間紀錄筆', kind:'tray', ok:true, reason:'綁好止血帶後必須寫下放置時間，交接給救護人員！'},
+          {id:'gauze3', name:'無菌紗布墊', kind:'tray', ok:true, reason:'止血帶止血後可覆蓋保護傷口。'},
+          {id:'wire', name:'細繩／鐵絲（危險）', kind:'bad', ok:false, reason:'細繩與鐵絲會嚴重割傷皮膚、肌肉與神經，絕對禁止使用！'}
+        ]
+      },
+      {
+        type:'control',
+        mode:'tourniquet',
+        usingImprovised:false,
+        title:'商用止血帶處置與時間標記（含未受訓者路線）',
+        prompt:'可選擇「受訓者路線（使用商用止血帶＋記錄時間）」或「未受訓者路線（持續大力直接加壓＋聽從 119 指示）」。',
+        coach:'綁在傷口近心端（避開膝關節），旋緊至出血停止並記下時間；使用後絕不自行鬆開，也不在真人身上練習！',
+        hint:'完成拉緊與記錄時間（或未受訓者持續加壓）即可進入下一步。'
+      },
+      {
+        type:'comfort',
+        title:'照顧傷者與預防失溫',
+        prompt:'止血帶已穩固（或持續加壓中），在等待救護車時安撫小琳並協助保暖。',
+        coach:'綁上止血帶會很痛，溫和告知「這是為了幫你止血，不要去動它」能避免傷者誤鬆開。',
+        hint:'選擇說明現況與引導呼吸的句子，並點擊保暖。',
+        speechOptions:[
+          '「小琳，我是急救小隊同學，已經幫你綁好止血帶止住血了，會有些緊痛但千萬別鬆開，119 馬上就到，跟我一起深呼吸。」',
+          '「既然已經不噴血了，等一下我幫你把止血帶轉鬆一點比較舒服。」',
+          '「你先喝一大杯水，然後試著站起來走到路邊等。」'
+        ],
+        correctSpeech:0,
+        warmthLabel:'請旁人拿外套或保暖毯蓋在小琳身上'
+      },
+      {
+        type:'handoff',
+        title:'交接給 119 救護人員',
+        prompt:'救護車抵達！依序交出三張關鍵資訊卡，特別要指出止血帶放置時間。',
+        coach:'明確交接時間點，能讓醫院團隊精準評估後續處置。',
+        hint:'依序點擊 ① → ② → ③ 資訊卡。',
+        cards:[
+          {step:1, label:'① 發生什麼事', text:'單車摔車撞擊護欄，右小腿噴出性大量出血'},
+          {step:2, label:'② 傷在哪裡', text:'右小腿中段撕裂傷，傷者意識清楚'},
+          {step:3, label:'③ 做了什麼', text:'已於右大腿下段綁妥商用止血帶並標記時間，全程未鬆開'}
+        ]
+      }
+    ],
+    report:{
+      goodThree:[
+        '先確保車道後方安全並啟動 119，辨識出四肢噴出性大量出血。',
+        '依受訓者／未受訓者路線正確處置，使用商用止血帶後確實標記時間。',
+        '全程絕不自行鬆開止血帶，並完成傷者安撫、保暖與交接。'
+      ],
+      improveTip:'商用止血帶使用後只能由醫護人員在適當設備下評估移除；平時學習請使用模型或練習器，切勿在人身上練習。'
+    }
+  }
+];
+
+/* =========================================================
+   狀態與儲存
+========================================================= */
+let completed = 0;
+let completedAt = '';
+let storageAvailable = true;
+try {
+  const raw = localStorage.getItem('firstAidClub.adventure.v4');
+  if (raw) {
+    const saved = JSON.parse(raw);
+    if (saved && Number.isInteger(saved.completed) && saved.completed >= 0 && saved.completed <= 3) {
+      completed = saved.completed;
+      if (typeof saved.completedAt === 'string') completedAt = saved.completedAt;
+    }
+  }
+} catch (e) { storageAvailable = false; }
+if (completed === 3 && !completedAt) completedAt = new Date().toISOString();
+
+let current = Math.min(completed, 2);
+let stageIndex = 0;
+let showFinished = completed === 3;
+let lastFocused = null;
+let stageCleanup = null;
+let soundEnabled = false;
+let vibeEnabled = true;
+let audioContext = null;
+let toastTimer = 0;
+let toastHideTimer = 0;
+
+let runStats = resetRunStats();
+function resetRunStats() {
+  return {
+    startedAt: performance.now(),
+    pressStartedSec: null,
+    peekCount: 0,
+    casualtyCalm: false,
+    usedImprovised: false,
+    untrainedRoute: false
+  };
+}
+
+function store() {
+  try {
+    localStorage.setItem('firstAidClub.adventure.v4', JSON.stringify({completed, completedAt}));
+    storageAvailable = true;
+  } catch (e) { storageAvailable = false; }
+}
+
+function announce(text) { $('#liveAnnouncement').textContent = text; }
+
+function vibrate(pattern = 25) {
+  if (!vibeEnabled) return;
+  try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+}
+
+function showToast(text, symbol = 'sparkles') {
+  clearTimeout(toastTimer);
+  clearTimeout(toastHideTimer);
+  const toast = $('#toast');
+  toast.innerHTML = `${icon(symbol)}<span>${text}</span>`;
+  toast.hidden = false;
+  requestAnimationFrame(() => toast.classList.add('show'));
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+    toastHideTimer = setTimeout(() => { toast.hidden = true; }, 230);
+  }, 3400);
+}
+
+function playSound(type = 'select') {
+  if (!soundEnabled) return;
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    if (!audioContext) audioContext = new Audio();
+    if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+    const sequences = {
+      select:[660], tick:[740], notice:[392,440],
+      correct:[523.25,659.25,783.99],
+      highfive:[659.25,880],
+      success:[523.25,659.25,783.99,1046.5],
+      finish:[523.25,659.25,783.99,1046.5,1174.66,1318.51]
+    };
+    const notes = sequences[type] || sequences.select;
+    const t = audioContext.currentTime;
+    notes.forEach((frequency, i) => {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const start = t + i * .115;
+      const duration = i === notes.length - 1 ? .3 : .16;
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(frequency, start);
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.linearRampToValueAtTime(.045, start + .012);
+      gain.gain.exponentialRampToValueAtTime(.0001, start + duration);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(start);
+      oscillator.stop(start + duration + .02);
+      oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
+    });
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  $('#soundButton').setAttribute('aria-pressed', String(soundEnabled));
+  $('#soundButton').setAttribute('aria-label', soundEnabled ? '關閉遊戲音效' : '開啟遊戲音效');
+  $('#soundButton').innerHTML = icon(soundEnabled ? 'volume' : 'volume-off');
+  if (soundEnabled) playSound('highfive');
+  showToast(soundEnabled ? '音效已開啟！' : '音效已關閉（預設安靜模式）。', soundEnabled ? 'volume' : 'volume-off');
+}
+
+function toggleVibe() {
+  vibeEnabled = !vibeEnabled;
+  $('#vibeButton').setAttribute('aria-pressed', String(vibeEnabled));
+  $('#vibeButton').setAttribute('aria-label', vibeEnabled ? '關閉震動回饋' : '開啟震動回饋');
+  if (vibeEnabled) vibrate(35);
+  showToast(vibeEnabled ? '手機震動回饋已開啟。' : '手機震動回饋已關閉。', 'vibe');
+}
+
+/* Confetti */
+const confettiCanvas = $('#confettiCanvas');
+const confettiContext = confettiCanvas.getContext('2d');
+let particles = [];
+let confettiFrame = 0;
+let confettiPrevious = 0;
+let confettiWidth = 0;
+let confettiHeight = 0;
+
+function sizeConfetti() {
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  confettiWidth = window.innerWidth;
+  confettiHeight = window.innerHeight;
+  confettiCanvas.width = Math.round(confettiWidth * ratio);
+  confettiCanvas.height = Math.round(confettiHeight * ratio);
+  if (confettiContext) confettiContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+
+function launchConfetti(count = 85, x = window.innerWidth / 2, y = window.innerHeight * .4) {
+  if (reducedMotion.matches || !confettiContext) return;
+  if (!confettiFrame) sizeConfetti();
+  confettiCanvas.hidden = false;
+  const colors = ['#d9ab53','#86ae75','#e6b981','#5f9778','#f1d68d','#c5d4a8'];
+  for (let i = 0; i < count; i++) {
+    particles.push({
+      x, y, vx:(Math.random() - .5) * 13, vy:-3.5 - Math.random() * 7.5,
+      angle:Math.random() * Math.PI, spin:(Math.random() - .5) * .19,
+      w:4 + Math.random() * 5, h:3 + Math.random() * 5,
+      life:95 + Math.random() * 45, color:colors[i % colors.length]
+    });
+  }
+  particles = particles.slice(-190);
+  if (!confettiFrame) {
+    confettiPrevious = performance.now();
+    confettiFrame = requestAnimationFrame(drawConfetti);
+  }
+}
+
+function drawConfetti(now) {
+  const dt = Math.min(34, now - confettiPrevious) / 16.67;
+  confettiPrevious = now;
+  confettiContext.clearRect(0, 0, confettiWidth, confettiHeight);
+  particles.forEach(p => {
+    p.vy += .155 * dt;
+    p.vx *= Math.pow(.995, dt);
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.angle += p.spin * dt;
+    p.life -= dt;
+    confettiContext.save();
+    confettiContext.translate(p.x, p.y);
+    confettiContext.rotate(p.angle);
+    confettiContext.globalAlpha = Math.max(0, Math.min(1, p.life / 25));
+    confettiContext.fillStyle = p.color;
+    confettiContext.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+    confettiContext.restore();
+  });
+  particles = particles.filter(p => p.life > 0 && p.y < confettiHeight + 25);
+  if (particles.length) confettiFrame = requestAnimationFrame(drawConfetti);
+  else { confettiFrame = 0; confettiCanvas.hidden = true; }
+}
+
+function shake(element) {
+  element.classList.remove('soft-shake');
+  void element.offsetWidth;
+  element.classList.add('soft-shake');
+}
+
+/* =========================================================
+   視覺元件：傷者頭像 ＆ 無血腥深紫出血粒子 SVG
+========================================================= */
+function renderCasualtyAvatar(calm) {
+  const faceFill = calm ? '#f6d6b8' : '#e6ddd4';
+  const brow = calm ? 'M14 16q3-2 6 0M24 16q3-2 6 0' : 'M14 17l6-2M24 15l6 2';
+  const mouth = calm ? 'M17 28q5 4 10 0' : 'M18 30q4-3 8 0';
+  const sweat = calm ? '' : '<path d="M33 13q3 4 0 7q-3-3 0-7Z" fill="#8cbcd4"/>';
+  return `<svg viewBox="0 0 44 44" aria-hidden="true">
+    <circle cx="22" cy="22" r="20" fill="${calm ? '#e4f2e1' : '#f2ece1'}"/>
+    <path d="M10 38c2-7 22-7 24 0" fill="${calm ? '#5d936c' : '#7a887d'}"/>
+    <circle cx="22" cy="21" r="11" fill="${faceFill}" stroke="#6a6558" stroke-width="1.3"/>
+    <path d="M11 19c1-8 21-8 22 0c-3-4-19-4-22 0Z" fill="#4f584e"/>
+    <path d="${brow}" stroke="#4f584e" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <circle cx="17" cy="21" r="1.4" fill="#3c463d"/><circle cx="27" cy="21" r="1.4" fill="#3c463d"/>
+    <path d="${mouth}" stroke="#6a5a4e" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    ${sweat}
+  </svg>`;
+}
+
+function renderBleedParticles(flowType, controlled = false) {
+  if (controlled) {
+    return `<g opacity=".45"><ellipse cx="215" cy="105" rx="14" ry="8" fill="#3b274b"/></g>`;
+  }
+  if (flowType === 'ooze') {
+    return `<g fill="#3b274b">
+      <ellipse cx="215" cy="105" rx="16" ry="9" opacity=".75"/>
+      <circle cx="210" cy="112" r="3" style="animation:bleed-drip 2.4s infinite"/>
+      <circle cx="221" cy="113" r="2.5" style="animation:bleed-drip 2.8s .6s infinite"/>
+    </g>`;
+  }
+  if (flowType === 'steady') {
+    return `<g fill="#3b274b">
+      <ellipse cx="215" cy="105" rx="22" ry="12" opacity=".82"/>
+      <path d="M206 112q2 14-3 24" stroke="#241933" stroke-width="4" stroke-linecap="round" fill="none" style="animation:bleed-drip 1.4s infinite"/>
+      <path d="M222 111q3 16 1 27" stroke="#3b274b" stroke-width="3.5" stroke-linecap="round" fill="none" style="animation:bleed-drip 1.6s .4s infinite"/>
+      <circle cx="214" cy="126" r="4" style="animation:bleed-drip 1.2s .2s infinite"/>
+    </g>`;
+  }
+  return `<g fill="#241933">
+    <ellipse cx="215" cy="105" rx="26" ry="14" opacity=".88"/>
+    <path d="M215 103q-18-26-34-12" stroke="#3b274b" stroke-width="4" stroke-linecap="round" fill="none" style="animation:bleed-pulse .85s infinite"/>
+    <path d="M217 102q12-30 30-16" stroke="#241933" stroke-width="4" stroke-linecap="round" fill="none" style="animation:bleed-pulse .85s .2s infinite"/>
+    <circle cx="184" cy="95" r="4.5" style="animation:bleed-pulse .85s .1s infinite"/>
+    <circle cx="244" cy="92" r="4" style="animation:bleed-pulse .85s .3s infinite"/>
+  </g>`;
+}
+
+/* =========================================================
+   進度側邊欄更新
+========================================================= */
+function updateProgress() {
+  const xp = completed * 100;
+  $('#completedCount').textContent = completed;
+  $('#xpCount').textContent = xp;
+  $('#xpFill').style.width = xp / 3 + '%';
+  $('#xpTrack').setAttribute('aria-valuenow', String(xp));
+  $('#rankName').textContent = ['救援見習生','熱心守護者','沉著救援者','校園小英雄'][completed];
+  $('#rankOrb').classList.toggle('max', completed === 3);
+  $('#headerBadgeCount').textContent = completed;
+  $('#startAdventure').innerHTML = `${completed === 3 ? '查看我的英雄成就' : completed ? `繼續冒險 · 0${completed + 1}` : '開始我的救援'} ${icon('arrow')}`;
+
+  $('#progressList').innerHTML = missions.map((m, i) => {
+    const done = i < completed;
+    const active = i === current && !showFinished;
+    const locked = i > completed;
+    return `<button class="progress-item ${done ? 'done' : ''} ${active ? 'active' : ''}" data-level="${i}" ${locked ? 'disabled' : ''}><span class="step-num">${done ? '✓' : String(i + 1).padStart(2, '0')}</span><span>${m.title}</span><span class="step-end">${active ? '<span class="current">進行中</span>' : locked ? icon('lock') : done ? icon('check') : icon('arrow')}</span></button>`;
+  }).join('');
+
+  $$('[data-level]').forEach(button => button.onclick = () => {
+    const i = Number(button.dataset.level);
+    if (i <= completed) {
+      startMission(i);
+      goToGame();
+    }
+  });
+
+  $('#miniReward').innerHTML = `${medal(Math.min(completed, 2))}<span><small>${completed === 3 ? '終極獎勵已解鎖' : '下一枚守護徽章'}</small><strong>${completed === 3 ? '你的專屬英雄紀念卡' : missions[completed].award}</strong></span>${icon('arrow')}`;
+  $('#miniReward').onclick = completed === 3 ? openFinalReward : openBadges;
+  $('#tipText').innerHTML = showFinished
+    ? '學會觀念，是很棒的第一步！<br>歡迎參加正式實作訓練，讓守護力更扎實。'
+    : missions[current].tip;
+}
+
+function startMission(index) {
+  current = index;
+  stageIndex = 0;
+  showFinished = false;
+  runStats = resetRunStats();
+  playSound('select');
+  renderGame();
+}
+
+function clearStageWork() {
+  if (stageCleanup) {
+    const fn = stageCleanup;
+    stageCleanup = null;
+    fn();
+  }
+}
+
+/* =========================================================
+   主遊戲渲染
+========================================================= */
+function renderGame() {
+  clearStageWork();
+  if (showFinished) {
+    $('#gameCard').innerHTML = `<div class="finished-game mission-enter">${trophy()}<div class="modal-eyebrow">ALL MISSIONS COMPLETE</div><h3 id="missionTitle" tabindex="-1">你就是止血小英雄！</h3><p>三個任務、九顆救援星，從前置準備到交接都親手完成了！</p><div class="finish-stats"><span><b>3</b>完成任務</span><span><b>9</b>救援星</span><span><b>300</b>救援 XP</span></div><div class="earned-strip">${missions.map((m, i) => `<button data-finish-badge="${i}">${medal(i)}<span>${m.award}</span></button>`).join('')}</div><div class="modal-actions"><button class="secondary" id="reviewAdventure">${icon('refresh')}再玩一次</button><button class="primary" data-download>${icon('download')}下載英雄紀念卡</button></div><p class="sim-note">再次練習會保留徽章，不重複累計 XP。紀念卡不是急救訓練證明。</p></div>`;
+    $('#reviewAdventure').onclick = () => { startMission(0); goToGame(); };
+    $$('[data-finish-badge]').forEach(btn => btn.onclick = () => openBadgeDetail(Number(btn.dataset.finishBadge)));
+    bindDownloads();
+    updateProgress();
+    return;
+  }
+
+  const m = missions[current];
+  const stage = m.stages[stageIndex];
+  const totalStages = m.stages.length;
+
+  const stepperHtml = m.stages.map((st, idx) => {
+    const cls = idx < stageIndex ? 'done' : idx === stageIndex ? 'active' : '';
+    const num = idx < stageIndex ? '✓' : idx + 1;
+    return `${idx ? '<span class="chapter-sep" aria-hidden="true"></span>' : ''}<span class="chapter-step ${cls}"><i>${num}</i>${STAGE_LABELS[st.type]}</span>`;
+  }).join('') + `<span class="chapter-sep" aria-hidden="true"></span><span class="chapter-step"><i>★</i>完成</span>`;
+
+  const casualtyHtml = `<div class="casualty-bar">
+    <div class="casualty-avatar" id="casualtyAvatar">${renderCasualtyAvatar(runStats.casualtyCalm)}</div>
+    <div class="casualty-info">
+      <div class="casualty-head">
+        <span class="casualty-name">${m.casualty.name}・${m.casualty.wound}</span>
+        <span class="state-pill ${runStats.casualtyCalm ? 'calm' : 'tense'}" id="casualtyState">${runStats.casualtyCalm ? '呼吸漸穩・意識清楚' : '緊張疼痛・持續出血'}</span>
+      </div>
+      <div class="casualty-quote" id="casualtyQuote">${runStats.casualtyCalm ? m.casualty.quoteCalm : m.casualty.quoteTense}</div>
+    </div>
+    ${stage.type === 'control' ? `<span class="time-accel-tag" title="遊戲為時間加速體驗，真實情況需持續到救護人員接手">${icon('clock')}時間加速</span>` : ''}
+  </div>`;
+
+  $('#gameCard').innerHTML = `<div class="mission-enter">
+    <div class="mission-topbar">
+      <span class="mission-label">MISSION 0${current + 1} / 03 · ${m.title}</span>
+      ${m.trainedOnly ? `<span class="trained-tag">${icon('shield')}受訓者情境（含未受訓者路線）</span>` : ''}
+      <span class="reward-preview">${icon('star')}步驟 ${stageIndex + 1} / ${totalStages}</span>
+    </div>
+    <div class="chapter-stepper" aria-label="救援進度">${stepperHtml}</div>
+    ${casualtyHtml}
+    <div class="stage-header">
+      <div class="stage-badge-row"><span class="level-label">${m.place}</span></div>
+      <h3 id="missionTitle" tabindex="-1">${stage.title}</h3>
+      <p>${stage.prompt}</p>
+    </div>
+    <div id="stageBody"></div>
+    <div class="coach-row" id="coachRow">${coachAvatar()}<p class="coach-copy"><strong>小隊長</strong><span id="coachText">${stage.coach}</span></p><button class="coach-hint" id="hintButton" aria-expanded="false">${icon('bulb')}<span>給我提示</span></button></div>
+    <div class="safety-banner">${icon('phone')}大量出血請撥 119、聽派遣員指示｜螢幕互動學習，勿在人身上練習</div>
+  </div>`;
+
+  $('#hintButton').onclick = () => {
+    const open = $('#hintButton').getAttribute('aria-expanded') !== 'true';
+    $('#hintButton').setAttribute('aria-expanded', String(open));
+    $('#coachRow').classList.toggle('hint-open', open);
+    $('#coachText').textContent = open ? stage.hint : stage.coach;
+    $('#hintButton').innerHTML = `${icon(open ? 'book' : 'bulb')}<span>${open ? '收起提示' : '給我提示'}</span>`;
+    playSound('select');
+  };
+
+  mountStage(m, stage);
+  updateProgress();
+}
+
+function advanceStage() {
+  const m = missions[current];
+  playSound('correct');
+  vibrate(30);
+  if (stageIndex + 1 < m.stages.length) {
+    stageIndex++;
+    renderGame();
+  } else {
+    completeMission(current);
+  }
+}
+
+/* =========================================================
+   各步驟互動實作
+========================================================= */
+function mountStage(m, stage) {
+  const body = $('#stageBody');
+
+  /* --- 0. 濃縮前置步驟（穩住呼吸 + 確認安全與防護 + 指定呼救分工） --- */
+  if (stage.type === 'prep') {
+    body.innerHTML = `<div class="stage-board">
+      <div class="prep-breathe-bar">
+        <div class="prep-breathe-left">
+          <button class="prep-breathe-btn" id="prepBreatheBtn">${icon('heart')}<span id="prepBreatheText">按住深呼吸 3 秒穩住自己</span></button>
+          <span style="font-size:11.5px;color:#667565" id="prepBreatheNote">先冷靜再看現場（也可直接略過）</span>
+        </div>
+        <button class="text-button" id="skipPrepBreathe">略過呼吸</button>
+      </div>
+
+      <div class="board-label">${icon('search')}① 在現場插畫點出危險處，並選擇手部隔離防護</div>
+      <div class="hazard-scene">
+        <svg viewBox="0 0 520 190" aria-label="宿舍書桌與地板碎玻璃情境">
+          <rect width="520" height="190" fill="#eef4e6"/>
+          <rect x="0" y="122" width="520" height="68" fill="#dfd9c5"/>
+          <rect x="35" y="38" width="165" height="88" rx="8" fill="#c9a87c" stroke="#8a7454" stroke-width="2"/>
+          <rect x="52" y="20" width="60" height="18" rx="3" fill="#fffdf6" stroke="#9aa694"/>
+          <path d="M150 38l14-12 8 12Z" fill="#b7dce6" stroke="#6d99a6"/>
+          <circle cx="360" cy="66" r="19" fill="#f1d3b3" stroke="#7d6e5d" stroke-width="1.8"/>
+          <path d="M330 128c4-30 56-30 60 0Z" fill="#779c82" stroke="#53725c" stroke-width="1.8"/>
+          <path d="M334 96l-36 20" stroke="#f1d3b3" stroke-width="12" stroke-linecap="round"/>
+          <g transform="translate(238 142)" fill="#cbe7f0" stroke="#5b8e9e" stroke-width="1.5">
+            <polygon points="-18,8 -8,-10 4,6"/>
+            <polygon points="2,10 14,-12 24,8"/>
+            <polygon points="-6,14 6,2 15,15"/>
+          </g>
+        </svg>
+        ${stage.hazards.map(h => `<button class="hazard-hotspot" style="left:${h.x}%;top:${h.y}%" data-hazard="${h.id}">⚠️ 點出危險處</button>`).join('')}
+      </div>
+      <div class="ppe-grid">
+        ${stage.ppeOptions.map(opt => `<button class="ppe-card" data-ppe="${opt.id}"><span>${opt.name}</span></button>`).join('')}
+      </div>
+
+      <div class="board-label" style="margin-top:14px">${icon('phone')}② 明確指定旁人撥打 119 與拿急救箱／AED</div>
+      <div class="script-choices">
+        ${stage.scripts.map((s, i) => `<button class="script-choice" data-script="${i}">${'ABC'[i]}. ${s}</button>`).join('')}
+      </div>
+      <div class="five-ws">
+        <strong>📞 撥打 119 五重點：</strong>① 發生什麼事（玻璃割傷流血） ② 人數與意識（1人清醒） ③ 明確地點（棟別／樓層／房號） ④ 傷勢與出血狀況 ⑤ 聯絡電話，聽從派遣員指示後再掛斷。
+      </div>
+      <div class="feedback" id="stageFeedback" hidden></div>
+    </div>
+    <div class="game-footer">
+      <span class="answer-hint" id="prepHint">${icon('info')}完成「危險確認＋手部防護＋指定呼救」即可進入判斷出血。</span>
+      <button class="primary" id="nextStageBtn" disabled>下一步：判斷出血 ${icon('arrow')}</button>
+    </div>`;
+
+    let breatheDone = false;
+    let hazardFound = false;
+    let ppeOk = false;
+    let scriptOk = false;
+    let holdTimer = 0;
+
+    function checkPrepReady() {
+      if (hazardFound && ppeOk && scriptOk) {
+        $('#nextStageBtn').disabled = false;
+        $('#prepHint').innerHTML = `${icon('check')}前置準備全部完成！準備評估傷口狀況。`;
+      }
+    }
+
+    const breatheBtn = $('#prepBreatheBtn');
+    const finishBreathe = () => {
+      if (breatheDone) return;
+      breatheDone = true;
+      clearTimeout(holdTimer);
+      breatheBtn.disabled = true;
+      breatheBtn.classList.remove('holding');
+      breatheBtn.classList.add('done');
+      $('#prepBreatheText').textContent = '✓ 呼吸已穩住';
+      $('#prepBreatheNote').textContent = '很好！冷靜下來就能看清現場。';
+      $('#skipPrepBreathe').hidden = true;
+      playSound('tick');
+    };
+    breatheBtn.addEventListener('pointerdown', e => {
+      if (breatheDone) return;
+      e.preventDefault();
+      breatheBtn.classList.add('holding');
+      $('#prepBreatheText').textContent = '深呼吸中…（持續 3 秒）';
+      holdTimer = setTimeout(finishBreathe, 2600);
+    });
+    const cancelHold = () => {
+      if (!breatheDone && holdTimer) {
+        clearTimeout(holdTimer);
+        holdTimer = 0;
+        breatheBtn.classList.remove('holding');
+        $('#prepBreatheText').textContent = '按住深呼吸 3 秒穩住自己';
+      }
+    };
+    window.addEventListener('pointerup', cancelHold);
+    $('#skipPrepBreathe').onclick = finishBreathe;
+
+    $$('[data-hazard]').forEach(btn => btn.onclick = () => {
+      hazardFound = true;
+      btn.classList.add('found');
+      btn.textContent = '✓ 已標記：地上碎玻璃';
+      $('#stageFeedback').className = 'feedback good';
+      $('#stageFeedback').textContent = stage.hazards[0].desc;
+      $('#stageFeedback').hidden = false;
+      playSound('tick');
+      checkPrepReady();
+    });
+
+    $$('[data-ppe]').forEach(btn => btn.onclick = () => {
+      const opt = stage.ppeOptions.find(o => o.id === btn.dataset.ppe);
+      $$('[data-ppe]').forEach(b => b.classList.remove('selected', 'wrong'));
+      if (opt.ok) {
+        ppeOk = true;
+        btn.classList.add('selected');
+        $('#stageFeedback').className = 'feedback good';
+        $('#stageFeedback').textContent = opt.note;
+        $('#stageFeedback').hidden = false;
+        playSound('correct');
+        checkPrepReady();
+      } else {
+        ppeOk = false;
+        btn.classList.add('wrong');
+        shake(btn);
+        $('#stageFeedback').className = 'feedback';
+        $('#stageFeedback').textContent = opt.note;
+        $('#stageFeedback').hidden = false;
+        playSound('notice');
+      }
+    });
+
+    $$('[data-script]').forEach(btn => btn.onclick = () => {
+      const idx = Number(btn.dataset.script);
+      $$('[data-script]').forEach(b => b.classList.remove('correct', 'wrong'));
+      if (idx === stage.correctScript) {
+        scriptOk = true;
+        btn.classList.add('correct');
+        $('#stageFeedback').className = 'feedback good';
+        $('#stageFeedback').textContent = '太清楚了！明確點名旁人分工撥打 119 與取急救箱／AED，效率最高！';
+        $('#stageFeedback').hidden = false;
+        playSound('correct');
+        checkPrepReady();
+      } else {
+        scriptOk = false;
+        btn.classList.add('wrong');
+        shake(btn);
+        $('#stageFeedback').className = 'feedback';
+        $('#stageFeedback').textContent = '不夠明確喔！傷者可能頭暈無法自己打電話，喊「隨便誰」也容易沒人動作。再選一次！';
+        $('#stageFeedback').hidden = false;
+        playSound('notice');
+      }
+    });
+
+    $('#nextStageBtn').onclick = () => { if (hazardFound && ppeOk && scriptOk) advanceStage(); };
+    stageCleanup = () => { clearTimeout(holdTimer); window.removeEventListener('pointerup', cancelHold); };
+    return;
+  }
+
+  /* --- 判斷出血（放大鏡檢視量、流、位置、異物四個線索） --- */
+  if (stage.type === 'assess') {
+    body.innerHTML = `<div class="stage-board">
+      <div class="board-label">${icon('search')}點擊四個線索卡片，用放大鏡檢視深紫抽象出血動態</div>
+      <div class="assess-grid">
+        <div class="wound-view">
+          <svg viewBox="0 0 360 190" aria-label="肢體傷口抽象示意，無血腥深紫粒子">
+            <rect width="360" height="190" fill="#f6f1e2"/>
+            <rect x="40" y="64" width="280" height="68" rx="34" fill="#ecd5b2" stroke="#b9a17c" stroke-width="2"/>
+            <path d="M196 98h38" stroke="#5d495e" stroke-width="4" stroke-linecap="round"/>
+            ${renderBleedParticles(stage.flowType, false)}
+            <circle cx="215" cy="100" r="46" fill="none" stroke="#5a8868" stroke-width="2" stroke-dasharray="5 4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="clue-pills">
+            ${stage.clues.map(c => `<button class="clue-btn" data-clue="${c.id}"><strong>${icon('search')}${c.title}</strong><span id="clue-txt-${c.id}">點擊放大鏡檢視</span></button>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div id="severityBox" hidden style="margin-top:14px">
+        <div class="board-label" style="justify-content:flex-start">${icon('shield')}綜合四個線索，這次出血屬於哪一種？</div>
+        <div class="severity-choices">
+          <button class="severity-btn" data-sev="normal">一般出血<small>滲出或持續流出，無噴出／大量湧出</small></button>
+          <button class="severity-btn" data-sev="severe">危及生命的大量出血<small>噴出、大量湧出或迅速浸透大片衣物</small></button>
+        </div>
+      </div>
+      <div class="feedback" id="stageFeedback" hidden></div>
+    </div>
+    <div class="game-footer">
+      <span class="answer-hint" id="assessHint">${icon('info')}請先點開全部 4 個線索。</span>
+      <button class="primary" id="nextStageBtn" disabled>下一步：就地取材 ${icon('arrow')}</button>
+    </div>`;
+
+    const inspected = new Set();
+    let sevOk = false;
+
+    $$('[data-clue]').forEach(btn => btn.onclick = () => {
+      const id = btn.dataset.clue;
+      const clue = stage.clues.find(c => c.id === id);
+      inspected.add(id);
+      btn.classList.add('inspected');
+      $(`#clue-txt-${id}`).textContent = clue.detail;
+      playSound('tick');
+      if (inspected.size === stage.clues.length) {
+        $('#severityBox').hidden = false;
+        $('#assessHint').innerHTML = `${icon('bulb')}四個線索都看過了，請選擇出血程度判斷。`;
+      }
+    });
+
+    $$('[data-sev]').forEach(btn => btn.onclick = () => {
+      const sev = btn.dataset.sev;
+      $$('[data-sev]').forEach(b => b.classList.remove('selected'));
+      if (sev === stage.correctSeverity) {
+        sevOk = true;
+        btn.classList.add('selected');
+        $('#stageFeedback').className = 'feedback good';
+        $('#stageFeedback').textContent = stage.severityExplain;
+        $('#stageFeedback').hidden = false;
+        $('#nextStageBtn').disabled = false;
+        playSound('correct');
+      } else {
+        sevOk = false;
+        shake(btn);
+        $('#stageFeedback').className = 'feedback';
+        $('#stageFeedback').textContent = '再核對一下剛才放大鏡看到的「出血量」與「流動型態」線索，不扣分，再選一次！';
+        $('#stageFeedback').hidden = false;
+        playSound('notice');
+      }
+    });
+
+    $('#nextStageBtn').onclick = () => { if (sevOk) advanceStage(); };
+    return;
+  }
+
+  /* --- 就地取材先壓 --- */
+  if (stage.type === 'gather') {
+    body.innerHTML = `<div class="stage-board">
+      <div class="board-label">${icon('hand')}步驟 A：先把主要敷料拖曳（或點選）到傷口開始覆蓋｜步驟 B：把其他可用物品收進救援托盤</div>
+      <div class="gather-layout">
+        <div>
+          <div class="wound-dropzone" id="woundZone">
+            <strong id="woundZoneTitle" style="font-size:13px;color:#355b42">傷口覆蓋區（尚未覆蓋）</strong>
+            <p id="woundZoneDesc" style="font-size:11.5px;color:#6c796b;margin-top:4px">請先把最合適的止血布料／器材放到這裡</p>
+          </div>
+          <div class="tray-box">
+            <h4>${icon('layers')}救援托盤（備用疊加與防護）</h4>
+            <div class="tray-items" id="trayItems"><span style="font-size:11px;color:#95a08f">尚未放入備用物品</span></div>
+          </div>
+        </div>
+        <div class="item-pool">
+          ${stage.items.map(it => `<button class="item-card" data-item="${it.id}"><strong>${it.name}</strong><small>${it.ok ? '點按或拖曳使用' : '點按檢視是否適用'}</small></button>`).join('')}
+        </div>
+      </div>
+      <div class="feedback" id="stageFeedback" hidden></div>
+    </div>
+    <div class="game-footer">
+      <span class="answer-hint" id="gatherHint">${icon('info')}完成傷口覆蓋並收集可用的備用物品。</span>
+      <button class="primary" id="nextStageBtn" disabled>下一步：止血處置 ${icon('arrow')}</button>
+    </div>`;
+
+    let primaryCovered = false;
+    const trayPicked = new Set();
+    const requiredTray = stage.items.filter(i => i.kind === 'tray').map(i => i.id);
+
+    function handleItem(itemId) {
+      const it = stage.items.find(x => x.id === itemId);
+      const card = $(`[data-item="${itemId}"]`);
+      if (!it || card.disabled) return;
+
+      if (!it.ok) {
+        card.classList.add('rejected');
+        shake(card);
+        $('#stageFeedback').className = 'feedback';
+        $('#stageFeedback').textContent = `不可使用「${it.name}」：${it.reason}`;
+        $('#stageFeedback').hidden = false;
+        playSound('notice');
+        return;
+      }
+
+      if (it.kind === 'cover') {
+        primaryCovered = true;
+        card.disabled = true;
+        card.classList.add('picked');
+        $('#woundZone').classList.add('covered');
+        $('#woundZoneTitle').textContent = `✓ 已覆蓋：${it.name}`;
+        $('#woundZoneDesc').textContent = '已立刻壓住傷口！接著把其他可用物品收進救援托盤。';
+        if (itemId === 'towel' || itemId === 'shirt') runStats.usedImprovised = true;
+        $('#stageFeedback').className = 'feedback good';
+        $('#stageFeedback').textContent = it.reason;
+        $('#stageFeedback').hidden = false;
+        playSound('correct');
+      } else if (it.kind === 'tray') {
+        if (!primaryCovered) {
+          $('#stageFeedback').className = 'feedback';
+          $('#stageFeedback').textContent = '先拿主要止血布料／器材蓋住傷口，再收備用物品進托盤！';
+          $('#stageFeedback').hidden = false;
+          playSound('notice');
+          return;
+        }
+        trayPicked.add(itemId);
+        card.disabled = true;
+        card.classList.add('picked');
+        $('#trayItems').innerHTML = [...trayPicked].map(id => `<span class="tray-chip">✓ ${stage.items.find(x => x.id === id).name}</span>`).join('');
+        $('#stageFeedback').className = 'feedback good';
+        $('#stageFeedback').textContent = it.reason;
+        $('#stageFeedback').hidden = false;
+        playSound('tick');
+      }
+
+      if (primaryCovered && requiredTray.every(id => trayPicked.has(id))) {
+        $('#nextStageBtn').disabled = false;
+        $('#gatherHint').innerHTML = `${icon('check')}就地取材完成！準備開始持續加壓。`;
+      }
+    }
+
+    $$('[data-item]').forEach(card => {
+      const id = card.dataset.item;
+      let pid = null, sx = 0, sy = 0, moved = false;
+      card.addEventListener('pointerdown', e => {
+        if (card.disabled || e.button !== 0) return;
+        pid = e.pointerId; sx = e.clientX; sy = e.clientY; moved = false;
+        try { card.setPointerCapture(pid); } catch (err) {}
+      });
+      card.addEventListener('pointermove', e => {
+        if (pid !== e.pointerId) return;
+        const dx = e.clientX - sx, dy = e.clientY - sy;
+        if (Math.hypot(dx, dy) > 6) moved = true;
+        if (moved) {
+          card.style.transform = `translate(${dx}px,${dy}px)`;
+          card.style.zIndex = '10';
+          const r = $('#woundZone').getBoundingClientRect();
+          $('#woundZone').classList.toggle('active-zone', e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom);
+        }
+      });
+      card.addEventListener('pointerup', e => {
+        if (pid !== e.pointerId) return;
+        card.style.transform = ''; card.style.zIndex = '';
+        try { card.releasePointerCapture(pid); } catch (err) {}
+        pid = null;
+        $('#woundZone').classList.remove('active-zone');
+        handleItem(id);
+      });
+    });
+
+    $('#nextStageBtn').onclick = () => { if (!$('#nextStageBtn').disabled) advanceStage(); };
+    return;
+  }
+
+  /* --- 止血處置 --- */
+  if (stage.type === 'control') {
+    const hasRouteSwitch = stage.mode === 'packing' || stage.mode === 'tourniquet';
+    const minGreen = stage.usingImprovised ? 52 : 42;
+    const maxGreen = 88;
+
+    body.innerHTML = `<div class="stage-board">
+      ${hasRouteSwitch ? `<div style="display:flex;gap:8px;justify-content:center;margin-bottom:10px;flex-wrap:wrap">
+        <button class="secondary" id="routeTrained" aria-pressed="true" style="border-color:#327d58;background:#e7f3e4;font-weight:800">受訓者路線（${stage.mode === 'packing' ? '填塞＋加壓' : '商用止血帶＋計時'}）</button>
+        <button class="secondary" id="routeUntrained" aria-pressed="false">未受訓者路線（持續直接加壓＋聽 119 指示）</button>
+      </div>` : ''}
+      <div class="board-label">${icon('hand')}俯視肢體特寫｜滑鼠按住傷口、觸控雙指按住，或按住空白鍵維持力道在綠色區間</div>
+
+      <div style="display:flex;gap:8px;justify-content:center;margin-bottom:10px;flex-wrap:wrap">
+        <button class="secondary" id="stepSleeveBtn">① 撥開周邊衣物</button>
+        <button class="secondary" id="stepCoverBtn" disabled>② 確認敷料完全蓋住傷口</button>
+        <button class="secondary" id="stepStackBtn" hidden>➕ 浸透了！疊上新布料</button>
+      </div>
+
+      <div class="topdown-stage">
+        <div class="topdown-canvas" id="topdownCanvas" tabindex="0" role="application" aria-label="止血加壓互動區">
+          <svg viewBox="0 0 460 210" aria-hidden="true">
+            <rect width="460" height="210" fill="#f3eee0"/>
+            <rect x="40" y="62" width="380" height="86" rx="43" fill="#ecd5b2" stroke="#b9a07b" stroke-width="2"/>
+            <path d="M210 105h40" stroke="#4d3852" stroke-width="5" stroke-linecap="round"/>
+            <g id="woundBleedGroup">${renderBleedParticles(m.casualty.flowType, false)}</g>
+            <g id="sleeveCover">
+              <rect x="145" y="56" width="170" height="98" rx="18" fill="#82a38d" stroke="#587662" stroke-width="2"/>
+              <text x="230" y="109" text-anchor="middle" fill="#fffdf6" font-size="12" font-weight="700">衣物覆蓋中（先點①撥開）</text>
+            </g>
+            <g id="tourniquetStrap" hidden>
+              <rect x="115" y="58" width="26" height="94" rx="6" fill="#3a4c4b" stroke="#22302f" stroke-width="2"/>
+              <rect x="121" y="75" width="14" height="58" rx="3" fill="#e6a265"/>
+            </g>
+          </svg>
+          <div class="cover-cloth ${stage.usingImprovised ? 'towel' : ''}" id="coverCloth" hidden>
+            <span style="font-size:11px;font-weight:800;color:#4e6357" id="clothLabel">${stage.usingImprovised ? '乾淨毛巾 ×1' : '無菌紗布 ×1'}</span>
+            <div class="soak-stain" id="soakStain"></div>
+          </div>
+          <svg class="player-hands" id="playerHands" viewBox="0 0 140 90" hidden aria-hidden="true">
+            <g fill="#f3cfa8" stroke="#6b5844" stroke-width="2">
+              <rect x="24" y="18" width="54" height="44" rx="16" transform="rotate(-8 50 40)"/>
+              <rect x="60" y="24" width="54" height="44" rx="16" transform="rotate(8 86 46)"/>
+              <path d="M42 28h56M46 42h48" stroke="#c7a07a" stroke-width="1.5"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="meters-row">
+          <div class="meter-box">
+            <div class="meter-head"><span>加壓力道（維持在綠色區間）</span><span id="forceText">0%</span></div>
+            <div class="force-bar">
+              <div class="force-green-zone" style="left:${minGreen}%;width:${maxGreen - minGreen}%"></div>
+              <div class="force-needle" id="forceNeedle" style="left:0%"></div>
+            </div>
+          </div>
+          <div class="meter-box">
+            <div class="meter-head"><span>布料浸透度（滿時疊新層）</span><span id="soakText">0%</span></div>
+            <div class="soak-bar"><div class="soak-fill" id="soakFill"></div></div>
+          </div>
+        </div>
+
+        <div class="sim-track" style="margin-top:10px"><div class="sim-fill" id="holdFill"></div></div>
+        <div class="sim-metric"><span>時間加速止血進度（真實情況持續到救護人員接手）</span><strong id="holdPct">0%</strong></div>
+
+        <div class="peek-modal-box" id="peekBox" hidden>
+          <strong>👀 中途突然想確認：「要不要掀開布料看看止血了沒？」</strong>
+          <div class="peek-actions">
+            <button class="secondary" id="doPeekBtn">掀開看看</button>
+            <button class="primary" id="noPeekBtn">不掀開，繼續壓！</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:8px">
+        <button class="text-button" id="toggleTapFallback">觸控／按鍵不方便？切換為點按維持模式</button>
+      </div>
+      <div class="feedback" id="stageFeedback" hidden></div>
+    </div>
+    <div class="game-footer">
+      <span class="answer-hint" id="controlHint">${icon('info')}依序完成 ① 撥開衣物 → ② 蓋住傷口 → 持續穩定加壓。</span>
+      <button class="primary" id="nextStageBtn" disabled>下一步：照顧傷者 ${icon('arrow')}</button>
+    </div>`;
+
+    let sleeveOpened = false;
+    let woundCovered = false;
+    let pressing = false;
+    let tapFallback = false;
+    let force = 0;
+    let soak = 0;
+    let layers = 1;
+    let progress = 0;
+    let peekShown = false;
+    let pausedForPeek = false;
+    let activeTouches = 0;
+    let raf = 0;
+    let lastT = performance.now();
+    let controlDone = false;
+
+    const canvas = $('#topdownCanvas');
+
+    if (hasRouteSwitch) {
+      $('#routeTrained').onclick = () => {
+        runStats.untrainedRoute = false;
+        $('#routeTrained').style.background = '#e7f3e4';
+        $('#routeUntrained').style.background = '#fffefb';
+        $('#tourniquetStrap').hidden = stage.mode !== 'tourniquet';
+        playSound('select');
+      };
+      $('#routeUntrained').onclick = () => {
+        runStats.untrainedRoute = true;
+        $('#routeUntrained').style.background = '#e7f3e4';
+        $('#routeTrained').style.background = '#fffefb';
+        $('#tourniquetStrap').hidden = true;
+        $('#stageFeedback').className = 'feedback good';
+        $('#stageFeedback').textContent = '已切換為「未受訓者路線」：不自行填塞或綁止血帶，持續雙手直接加壓並聽從 119 派遣員指示！';
+        $('#stageFeedback').hidden = false;
+        playSound('select');
+      };
+    }
+
+    $('#stepSleeveBtn').onclick = () => {
+      sleeveOpened = true;
+      $('#sleeveCover').setAttribute('hidden', 'true');
+      $('#stepSleeveBtn').disabled = true;
+      $('#stepSleeveBtn').textContent = '✓ 已撥開衣物';
+      $('#stepCoverBtn').disabled = false;
+      playSound('tick');
+    };
+
+    $('#stepCoverBtn').onclick = () => {
+      if (!sleeveOpened) return;
+      woundCovered = true;
+      $('#coverCloth').hidden = false;
+      $('#playerHands').hidden = false;
+      if (stage.mode === 'tourniquet' && !runStats.untrainedRoute) $('#tourniquetStrap').hidden = false;
+      $('#stepCoverBtn').disabled = true;
+      $('#stepCoverBtn').textContent = '✓ 已完全蓋住傷口';
+      $('#controlHint').innerHTML = `${icon('hand')}現在按住傷口（滑鼠長按／雙指觸控／空白鍵），讓力道保持在綠色區間！`;
+      playSound('correct');
+    };
+
+    $('#stepStackBtn').onclick = () => {
+      layers++;
+      soak = 0;
+      $('#soakFill').style.width = '0%';
+      $('#soakText').textContent = '0%';
+      $('#soakStain').style.opacity = '0';
+      $('#clothLabel').textContent = `${stage.usingImprovised ? '乾淨毛巾' : '無菌紗布'} ×${layers}（已疊加）`;
+      $('#stepStackBtn').hidden = true;
+      $('#stageFeedback').className = 'feedback good';
+      $('#stageFeedback').textContent = `做得好！直接在原本布料上再疊第 ${layers} 層，原本的凝血塊完全沒被破壞！`;
+      $('#stageFeedback').hidden = false;
+      playSound('correct');
+    };
+
+    $('#doPeekBtn').onclick = () => {
+      runStats.peekCount++;
+      pausedForPeek = false;
+      $('#peekBox').hidden = true;
+      progress = Math.max(10, progress - 22);
+      $('#woundBleedGroup').innerHTML = renderBleedParticles(m.casualty.flowType, false);
+      $('#stageFeedback').className = 'feedback';
+      $('#stageFeedback').textContent = '哎呀！一掀開就把剛形成的血塊扯掉了，出血指示回升！別灰心，立刻壓回去繼續穩定加壓。';
+      $('#stageFeedback').hidden = false;
+      playSound('notice');
+      vibrate([40, 40, 40]);
+    };
+
+    $('#noPeekBtn').onclick = () => {
+      pausedForPeek = false;
+      $('#peekBox').hidden = true;
+      $('#stageFeedback').className = 'feedback good';
+      $('#stageFeedback').textContent = '正確判斷！不掀開才能讓血小板穩穩凝結，繼續保持壓力！';
+      $('#stageFeedback').hidden = false;
+      playSound('correct');
+    };
+
+    $('#toggleTapFallback').onclick = () => {
+      tapFallback = !tapFallback;
+      pressing = false;
+      $('#toggleTapFallback').textContent = tapFallback ? '切換回長按／雙指／空白鍵模式' : '觸控／按鍵不方便？切換為點按維持模式';
+    };
+
+    function setPressing(state) {
+      if (!woundCovered || controlDone || pausedForPeek) return;
+      pressing = state;
+      canvas.classList.toggle('pressing', pressing);
+      if (pressing && runStats.pressStartedSec === null) {
+        runStats.pressStartedSec = Math.max(1, Math.round((performance.now() - runStats.startedAt) / 1000));
+      }
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      if (!woundCovered || controlDone) return;
+      canvas.focus({preventScroll:true});
+      if (tapFallback) { setPressing(!pressing); return; }
+      if (e.pointerType === 'touch') {
+        activeTouches++;
+        if (activeTouches >= 2) setPressing(true);
+        else {
+          $('#controlHint').textContent = '觸控模式請用「兩指」一起按住傷口（或點下方切換點按模式）！';
+        }
+      } else {
+        setPressing(true);
+      }
+    });
+    const endPointer = e => {
+      if (tapFallback) return;
+      if (e.pointerType === 'touch') {
+        activeTouches = Math.max(0, activeTouches - 1);
+        if (activeTouches < 2) setPressing(false);
+      } else {
+        setPressing(false);
+      }
+    };
+    window.addEventListener('pointerup', endPointer);
+    window.addEventListener('pointercancel', endPointer);
+
+    canvas.addEventListener('keydown', e => {
+      if (e.key === ' ') { e.preventDefault(); if (!e.repeat) setPressing(true); }
+    });
+    canvas.addEventListener('keyup', e => {
+      if (e.key === ' ') { e.preventDefault(); setPressing(false); }
+    });
+
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastT) / 1000);
+      lastT = now;
+
+      if (!controlDone && !pausedForPeek) {
+        if (pressing) {
+          const targetForce = (minGreen + maxGreen) / 2 + Math.sin(now / 260) * 14;
+          force += (targetForce - force) * 6 * dt;
+        } else {
+          force = Math.max(0, force - 55 * dt);
+        }
+
+        const fRounded = Math.round(force);
+        $('#forceNeedle').style.left = Math.min(96, fRounded) + '%';
+        $('#forceText').textContent = fRounded + '%';
+
+        if (pressing && fRounded >= minGreen && fRounded <= maxGreen) {
+          if (layers === 1 && soak < 100) {
+            soak = Math.min(100, soak + 28 * dt);
+            $('#soakFill').style.width = Math.round(soak) + '%';
+            $('#soakText').textContent = Math.round(soak) + '%';
+            $('#soakStain').style.opacity = String(soak / 120);
+            if (soak >= 100) {
+              $('#stepStackBtn').hidden = false;
+              $('#controlHint').textContent = '布料浸透了！請點上方「➕ 浸透了！疊上新布料」直接疊加！';
+              vibrate(35);
+            }
+          }
+
+          if (soak < 100 || layers >= 2) {
+            progress = Math.min(100, progress + 17 * dt);
+            $('#holdFill').style.width = Math.round(progress) + '%';
+            $('#holdPct').textContent = Math.round(progress) + '%';
+
+            if (!peekShown && progress >= 48) {
+              peekShown = true;
+              pausedForPeek = true;
+              pressing = false;
+              canvas.classList.remove('pressing');
+              $('#peekBox').hidden = false;
+            }
+
+            if (progress >= 100) {
+              controlDone = true;
+              pressing = false;
+              canvas.classList.remove('pressing');
+              $('#woundBleedGroup').innerHTML = renderBleedParticles(m.casualty.flowType, true);
+              $('#stageFeedback').className = 'feedback good';
+              $('#stageFeedback').textContent = stage.mode === 'tourniquet' && !runStats.untrainedRoute
+                ? '止血帶已旋緊至出血停止！已標記放置時間，絕不自行鬆開。'
+                : '出血已受控！在真實情境中，請保持雙手穩定加壓直到 119 救護人員接手。';
+              $('#stageFeedback').hidden = false;
+              $('#nextStageBtn').disabled = false;
+              playSound('correct');
+              vibrate([30, 30, 60]);
+            }
+          }
+        }
+      }
+      if (!controlDone) raf = requestAnimationFrame(tick);
+    }
+    raf = requestAnimationFrame(tick);
+
+    $('#nextStageBtn').onclick = () => { if (controlDone) advanceStage(); };
+    stageCleanup = () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('pointerup', endPointer);
+      window.removeEventListener('pointercancel', endPointer);
+    };
+    return;
+  }
+
+  /* --- 照顧傷者 --- */
+  if (stage.type === 'comfort') {
+    body.innerHTML = `<div class="stage-board">
+      <div class="board-label">${icon('heart')}加壓持續中！選擇對傷者說的話（自我介紹、說明現況、引導呼吸；不給飲食）</div>
+      <div class="comfort-choices">
+        ${stage.speechOptions.map((s, i) => `<button class="comfort-btn" data-speech="${i}">${'ABC'[i]}. ${s}</button>`).join('')}
+      </div>
+      <div class="warmth-row">
+        <span style="font-size:12.5px;font-weight:700;color:#355942">🧥 預防失血後失溫：</span>
+        <button class="secondary" id="warmthBtn">${stage.warmthLabel}</button>
+      </div>
+      <div class="feedback" id="stageFeedback" hidden></div>
+    </div>
+    <div class="game-footer">
+      <span class="answer-hint" id="comfortHint">${icon('info')}完成安撫對白與保暖處置。</span>
+      <button class="primary" id="nextStageBtn" disabled>下一步：救護交接 ${icon('arrow')}</button>
+    </div>`;
+
+    let speechOk = false;
+    let warmthOk = false;
+
+    function checkComfort() {
+      if (speechOk && warmthOk) {
+        $('#nextStageBtn').disabled = false;
+        $('#comfortHint').innerHTML = `${icon('check')}傷者情緒與體溫都照顧到了！`;
+      }
+    }
+
+    $$('[data-speech]').forEach(btn => btn.onclick = () => {
+      const idx = Number(btn.dataset.speech);
+      $$('[data-speech]').forEach(b => b.classList.remove('selected', 'wrong'));
+      if (idx === stage.correctSpeech) {
+        speechOk = true;
+        runStats.casualtyCalm = true;
+        btn.classList.add('selected');
+        $('#casualtyAvatar').innerHTML = renderCasualtyAvatar(true);
+        $('#casualtyState').className = 'state-pill calm';
+        $('#casualtyState').textContent = '呼吸漸穩・意識清楚';
+        $('#casualtyQuote').textContent = m.casualty.quoteCalm;
+        $('#stageFeedback').className = 'feedback good';
+        $('#stageFeedback').textContent = '傷者臉色與呼吸都穩定下來了！記住：創傷出血傷者不可進食或喝水，以免影響後續麻醉手術。';
+        $('#stageFeedback').hidden = false;
+        playSound('correct');
+        checkComfort();
+      } else {
+        speechOk = false;
+        btn.classList.add('wrong');
+        shake(btn);
+        $('#stageFeedback').className = 'feedback';
+        $('#stageFeedback').textContent = '不可給傷者吃喝（避免嘔吐嗆咳或影響手術麻醉），也不要隨意鬆開加壓或說「完全沒事」喔！再選一次。';
+        $('#stageFeedback').hidden = false;
+        playSound('notice');
+      }
+    });
+
+    $('#warmthBtn').onclick = () => {
+      warmthOk = true;
+      $('#warmthBtn').disabled = true;
+      $('#warmthBtn').textContent = '✓ 已請旁人蓋上外套保暖';
+      playSound('tick');
+      checkComfort();
+    };
+
+    $('#nextStageBtn').onclick = () => { if (speechOk && warmthOk) advanceStage(); };
+    return;
+  }
+
+  /* --- 交接 --- */
+  if (stage.type === 'handoff') {
+    body.innerHTML = `<div class="stage-board">
+      <div class="board-label">${icon('shield')}依序點擊交出三張交接資訊卡（① 發生什麼事 → ② 傷在哪裡 → ③ 做了什麼）</div>
+      <div class="handoff-cards">
+        ${stage.cards.map(c => `<button class="info-card-btn" data-card="${c.step}"><small>${c.label}</small><strong>${c.text}</strong></button>`).join('')}
+      </div>
+      <div class="aftercare-box" id="aftercareBox" hidden>
+        <strong>🌿 救援後的自我照顧提醒：</strong><br>
+        • <strong>徹底洗手清潔：</strong>脫除塑膠袋或手套後，立即以肥皂與清水徹底洗手。<br>
+        • <strong>事後情緒照顧：</strong>目睹流血與緊急事件後，若出現緊張、手抖或畫面反覆浮現都是正常反應，可和信任的人聊聊，或尋求<strong>學校諮商中心</strong>支持。
+      </div>
+      <div class="feedback" id="stageFeedback" hidden></div>
+    </div>
+    <div class="game-footer">
+      <span class="answer-hint" id="handoffHint">${icon('info')}請依 ① → ② → ③ 順序交接。</span>
+      <button class="primary" id="nextStageBtn" disabled>完成任務，查看救援報告 ${icon('star')}</button>
+    </div>`;
+
+    let nextStep = 1;
+    $$('[data-card]').forEach(btn => btn.onclick = () => {
+      const step = Number(btn.dataset.card);
+      if (step !== nextStep) {
+        shake(btn);
+        $('#stageFeedback').className = 'feedback';
+        $('#stageFeedback').textContent = `請先交出「第 ${nextStep} 張」資訊卡，讓救護人員有條理地掌握狀況！`;
+        $('#stageFeedback').hidden = false;
+        playSound('notice');
+        return;
+      }
+      btn.classList.add('sent');
+      btn.disabled = true;
+      nextStep++;
+      playSound('tick');
+      if (nextStep > stage.cards.length) {
+        $('#aftercareBox').hidden = false;
+        $('#stageFeedback').className = 'feedback good';
+        $('#stageFeedback').textContent = '交接完成！救護人員已順利接手，辛苦了！';
+        $('#stageFeedback').hidden = false;
+        $('#nextStageBtn').disabled = false;
+        $('#handoffHint').innerHTML = `${icon('check')}三項交接與自我照顧提醒已確認！`;
+        playSound('correct');
+      }
+    });
+
+    $('#nextStageBtn').onclick = () => { if (nextStep > stage.cards.length) advanceStage(); };
+    return;
+  }
+
+  /* --- 情境二、三快速前置確認 --- */
+  if (stage.type === 'quickcheck') {
+    body.innerHTML = `<div class="stage-board">
+      <div class="board-label">${icon('clock')}勾選已完成的前置安全與呼救步驟</div>
+      <div style="display:grid;gap:9px">
+        ${stage.checks.map((txt, i) => `<label style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:11px;border:1.5px solid #dce4d6;background:#fffdf8;cursor:pointer;font-size:13px;font-weight:600">
+          <input type="checkbox" data-qcheck="${i}" style="width:18px;height:18px;accent-color:#327d58">
+          <span>${txt}</span>
+        </label>`).join('')}
+      </div>
+    </div>
+    <div class="game-footer">
+      <span class="answer-hint" id="qcHint">${icon('info')}勾選全部 3 項前提後，立即進入傷口判斷。</span>
+      <button class="primary" id="nextStageBtn" disabled>下一步：判斷出血 ${icon('arrow')}</button>
+    </div>`;
+
+    $$('[data-qcheck]').forEach(cb => cb.onchange = () => {
+      playSound('select');
+      const allChecked = $$('[data-qcheck]').every(c => c.checked);
+      $('#nextStageBtn').disabled = !allChecked;
+      if (allChecked) $('#qcHint').innerHTML = `${icon('check')}前置安全與 119 呼救確認完成！`;
+    });
+
+    $('#nextStageBtn').onclick = () => { if (!$('#nextStageBtn').disabled) advanceStage(); };
+  }
+}
+
+/* =========================================================
+   通關結算＋救援報告
+========================================================= */
+function completeMission(index) {
+  const m = missions[index];
+  const newlyEarned = index >= completed;
+  completed = Math.max(completed, index + 1);
+  if (completed === 3 && !completedAt) completedAt = new Date().toISOString();
+  store();
+
+  const pressSec = runStats.pressStartedSec ?? 18;
+  const peekTimes = runStats.peekCount;
+
+  openDialog(`<div class="success-top">
+    <div class="success-orbit">${medal(index)}</div>
+    <div class="modal-eyebrow">MISSION 0${index + 1} COMPLETE</div>
+    <h2 id="dialogTitle">${newlyEarned ? `獲得「${m.award}」徽章！` : '再次完成本關救援！'}</h2>
+    <p class="dialog-intro">${newlyEarned ? '獲得 +100 XP 與 3 顆救援星！' : '複習完成，保留已獲得的徽章與 XP。'}</p>
+  </div>
+  <div class="report-box">
+    <h4>${icon('book')}本場救援報告</h4>
+    <div class="report-metrics">
+      <div class="report-metric"><small>開始加壓時間</small><strong>第 ${pressSec} 秒</strong></div>
+      <div class="report-metric"><small>中途掀開查看次數</small><strong>${peekTimes} 次${peekTimes === 0 ? '（零干擾！）' : ''}</strong></div>
+    </div>
+    <strong style="font-size:12px;color:#2f5c41">✨ 做得好的三件事：</strong>
+    <ul class="report-list">${m.report.goodThree.map(item => `<li>${item}</li>`).join('')}</ul>
+    <div class="report-improve"><strong>💡 一件可以更好的事：</strong>${peekTimes > 0 ? '你中途掀開查看了 ' + peekTimes + ' 次，會扯掉剛凝結的血塊；下次直接往上疊加新布料即可！' : m.report.improveTip}</div>
+  </div>
+  <div class="modal-actions">
+    <button class="secondary" id="successBadges">${icon('medal')}我的徽章</button>
+    <button class="primary" id="nextMission">${index < 2 ? `繼續第 0${index + 2} 關` : '查看通關成果'} ${icon('arrow')}</button>
+  </div>`);
+
+  $('#successBadges').onclick = openBadges;
+  $('#nextMission').onclick = () => {
+    closeDialog();
+    if (index < 2) {
+      startMission(index + 1);
+      goToGame();
+    } else {
+      showFinished = true;
+      renderGame();
+      openFinalReward(true);
+    }
+  };
+
+  playSound(index === 2 && newlyEarned ? 'finish' : 'success');
+  const rect = $('#dialog').getBoundingClientRect();
+  launchConfetti(newlyEarned ? (index === 2 ? 140 : 90) : 40, rect.left + rect.width / 2, rect.top + 115);
+  updateProgress();
+}
+
+/* =========================================================
+   彈窗：知識庫、徽章收藏、活動說明、紀念卡
+========================================================= */
+function buildGuide() {
+  $('#knowledgeGrid').innerHTML = knowledgeNotes.map((m, i) => `<button class="card knowledge-card" data-detail="${i}">
+    <span class="knowledge-art">${art(m.art)}</span>
+    <span class="knowledge-copy"><small>FIELD NOTE / 0${i + 1}</small><span class="knowledge-title">${m.title}</span><span class="knowledge-desc">${m.short}</span></span>
+    ${icon('arrow')}
+  </button>`).join('');
+  $$('[data-detail]').forEach(btn => btn.onclick = () => { playSound('select'); openDetail(Number(btn.dataset.detail)); });
+}
+
+function openDetail(i) {
+  const m = knowledgeNotes[i];
+  const tableHtml = m.table ? `<table class="supplies-table">
+    <thead><tr>${m.table[0].map(h => `<th>${h}</th>`).join('')}</tr></thead>
+    <tbody>${m.table.slice(1).map(row => `<tr>${row.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+  </table>` : `<p>${m.how}</p>`;
+
+  openDialog(`<div class="detail-heading"><span class="detail-art">${art(m.art)}</span><div><div class="modal-eyebrow">FIELD NOTE / 0${i + 1}</div><h2 id="dialogTitle">${m.title}</h2></div></div>
+    <div class="modal-panel"><h3>${icon('info')}什麼時候使用？</h3><p>${m.when}</p></div>
+    <div class="modal-panel"><h3>${icon('hand')}${m.table ? '用具與替代品對照表' : '操作重點'}</h3>${tableHtml}</div>
+    <div class="modal-panel warm-panel"><h3>${icon('bulb')}安全提醒</h3><p>${m.note}</p></div>
+    <div class="modal-actions"><button class="secondary" id="nextNote">下一張知識卡 ${icon('arrow')}</button><button class="primary" id="readDone">補給完成 ${icon('check')}</button></div>`);
+  $('#nextNote').onclick = () => { playSound('select'); openDetail((i + 1) % knowledgeNotes.length); };
+  $('#readDone').onclick = () => { closeDialog(); showToast('知識補給完成！', 'book'); };
+}
+
+function openBadges() {
+  openDialog(`<div class="modal-eyebrow">MY GUARDIAN COLLECTION</div><h2 id="dialogTitle">我的守護徽章</h2><p class="dialog-intro">每一枚徽章，都是你完成的小小救援。</p>
+    <div class="badge-grid">${missions.map((m, i) => `<button class="badge-tile ${i < completed ? 'earned' : ''}" data-collection="${i}">${medal(i)}<strong>${m.award}</strong><small>${i < completed ? '✓ 已獲得 · 點開看看' : '完成第 ' + (i + 1) + ' 關解鎖'}</small></button>`).join('')}</div>
+    <div class="collection-summary"><span>已收藏 <b>${completed} / 3</b> 枚徽章</span><span><b>${completed * 3}</b> 救援星 · <b>${completed * 100}</b> XP</span></div>
+    <div class="modal-actions">${completed > 0 ? '<button class="text-button" id="resetProgress">重設進度</button>' : ''}<button class="primary" id="backGame">${completed === 3 ? '回到闖關成果' : '繼續我的冒險'} ${icon('arrow')}</button></div>`);
+  $$('[data-collection]').forEach(btn => btn.onclick = () => {
+    const i = Number(btn.dataset.collection);
+    if (i < completed) openBadgeDetail(i);
+    else showToast(`完成第 ${i + 1} 關即可解鎖「${missions[i].award}」！`, 'lock');
+  });
+  $('#backGame').onclick = () => { closeDialog(); goToGame(); };
+  if ($('#resetProgress')) $('#resetProgress').onclick = () => {
+    completed = 0; completedAt = ''; store(); startMission(0); closeDialog(); goToGame();
+    showToast('進度已重設，重新出發！', 'flag');
+  };
+}
+
+function openBadgeDetail(index) {
+  const m = missions[index];
+  openDialog(`<div class="badge-detail-art">${medal(index)}<div class="modal-eyebrow">GUARDIAN BADGE / 0${index + 1}</div><h2 id="dialogTitle">${m.award}</h2><p class="dialog-intro">已完成「${m.title}」完整救援挑戰。</p></div>
+    <div class="modal-panel"><h3>${icon('book')}核心重點回顧</h3><ul>${m.report.goodThree.map(g => `<li>${g}</li>`).join('')}</ul></div>
+    <div class="modal-actions"><button class="secondary" id="backCollection">回到收藏</button><button class="primary" id="reviewMission">${icon('refresh')}再練習這一關</button></div>`);
+  $('#backCollection').onclick = openBadges;
+  $('#reviewMission').onclick = () => { closeDialog(); startMission(index); goToGame(); };
+}
+
+function openFinalReward(celebrate = false) {
+  if (completed !== 3) { openBadges(); return; }
+  openDialog(`<div class="final-reward">${trophy()}<div class="modal-eyebrow">YOUR LITTLE HERO MOMENT</div><h2 id="dialogTitle">小小冒險，大大的守護力</h2><p class="dialog-intro">你已完成三個校園止血救援任務！</p>
+    <div class="souvenir-preview">${icon('medal')}<div><strong>終極獎勵 · 英雄紀念卡</strong><p>下載專屬通關紀念卡，無需登入或填寫個人資料。</p></div></div>
+    <div class="modal-actions"><button class="secondary" id="finalCollection">我的徽章</button><button class="primary" data-download>${icon('download')}下載英雄紀念卡</button></div>
+    <p class="sim-note">此為遊戲紀念卡，非急救訓練或證照證明。大量出血請撥 119。</p></div>`);
+  $('#finalCollection').onclick = openBadges;
+  bindDownloads();
+  if (celebrate) {
+    const rect = $('#dialog').getBoundingClientRect();
+    launchConfetti(110, rect.left + rect.width / 2, rect.top + 110);
+  }
+}
+
+function bindDownloads() {
+  $$('[data-download]').forEach(btn => btn.onclick = () => {
+    const date = new Date(completedAt || Date.now()).toLocaleDateString('zh-TW');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+      <rect width="1200" height="800" fill="#f7f8ef"/><rect x="25" y="25" width="1150" height="750" rx="30" fill="none" stroke="#c5d4b6" stroke-width="2"/>
+      <g text-anchor="middle" font-family="'Noto Sans TC','Microsoft JhengHei',sans-serif">
+        <text x="600" y="110" fill="#7b916b" font-size="18" letter-spacing="5">FIRST AID CLUB · MISSION COMPLETE</text>
+        <text x="600" y="280" fill="#34573b" font-size="68" font-weight="900" letter-spacing="6">止血小英雄</text>
+        <text x="600" y="345" fill="#7f8f71" font-size="25">完成「穩住呼吸・確認安全・呼救分工・直接加壓・照顧交接」全挑戰</text>
+        <text x="600" y="450" fill="#597747" font-size="34" font-weight="800">3 枚守護徽章 ｜ 9 顆救援星 ｜ 300 XP</text>
+        <text x="600" y="550" fill="#8d987d" font-size="19">完成日期：${date}　｜　急救小隊・校園急救學習站</text>
+        <text x="600" y="690" fill="#839276" font-size="16">此為遊戲紀念卡，非急救訓練或證照證明。遇到大量出血，請立即撥打 119。</text>
+      </g></svg>`;
+    const blob = new Blob([svg], {type:'image/svg+xml;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = '止血小英雄-英雄紀念卡.svg';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    showToast('英雄紀念卡已下載！', 'download');
+  });
+}
+
+function openEvent() {
+  openDialog(`<div class="modal-eyebrow">CAMPUS BLOOD DRIVE</div><h2 id="dialogTitle">校園捐血日・急救體驗站</h2><p class="dialog-intro">衛保組辦理校園捐血活動，現場規劃三個急救體驗攤位。</p>
+    <div class="modal-panel"><h3>01 ／ 認識 AED & 心肺復甦</h3><p>在現場教學人員引導下，認識 AED 操作與胸外按壓流程。</p></div>
+    <div class="modal-panel"><h3>02 ／ 止血小英雄（線上模擬站）</h3><p>從穩住自己、確認安全、呼救分工到就地取材直接加壓，無血腥、不倒數、不扣分，建立冷靜應變力。</p></div>
+    <div class="modal-panel warm-panel"><h3>${icon('info')}安全聲明</h3><p>本網站僅供急救觀念學習，不取代正式實作訓練；遇到大量出血，請立即撥打 119 並聽從派遣員指示。</p></div>
+    <div class="modal-actions"><button class="primary" id="eventStart">前往止血冒險 ${icon('arrow')}</button></div>`);
+  $('#eventStart').onclick = () => { closeDialog(); goToGame(); };
+}
+
+function openDialog(content) {
+  if ($('#overlay').hidden) {
+    lastFocused = document.activeElement;
+    document.body.style.overflow = 'hidden';
+  }
+  $('#dialogContent').innerHTML = content;
+  $('#overlay').hidden = false;
+  $('#dialog').scrollTop = 0;
+  $('#dialog').focus({preventScroll:true});
+  closeMenu();
+}
+
+function closeDialog() {
+  if ($('#overlay').hidden) return;
+  $('#overlay').hidden = true;
+  document.body.style.overflow = '';
+  if (lastFocused && lastFocused.isConnected) lastFocused.focus({preventScroll:true});
+}
+
+function goToGame() {
+  closeMenu();
+  $('#game').scrollIntoView({behavior:reducedMotion.matches ? 'auto' : 'smooth', block:'start'});
+}
+
+function closeMenu() {
+  $('#mainNav').classList.remove('open');
+  $('#menuButton').setAttribute('aria-expanded', 'false');
+}
+
+$('#closeDialog').onclick = closeDialog;
+$('#overlay').onclick = e => { if (e.target === $('#overlay')) closeDialog(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDialog(); closeMenu(); } });
+$('#menuButton').onclick = () => {
+  const open = $('#mainNav').classList.toggle('open');
+  $('#menuButton').setAttribute('aria-expanded', String(open));
+};
+$('#eventButton').onclick = openEvent;
+$('#badgeButton').onclick = openBadges;
+$('#soundButton').onclick = toggleSound;
+$('#vibeButton').onclick = toggleVibe;
+$('#startAdventure').onclick = () => {
+  if (completed === 3) openFinalReward();
+  else { startMission(completed); goToGame(); }
+};
+
+let highfiveIdx = 0;
+const encouragements = [
+  '擊掌！先深呼吸穩住自己，你一定可以。',
+  '答錯也不扣分，停下來看說明再試就好！',
+  '先確認安全、指定旁人打 119，再動手加壓。',
+  '布料浸透直接往上疊，千萬別掀開查看！'
+];
+$('#mascotButton').onclick = () => {
+  const companion = $('#heroCompanion');
+  companion.classList.remove('is-cheering');
+  void companion.offsetWidth;
+  companion.classList.add('is-cheering');
+  const msg = encouragements[highfiveIdx++ % encouragements.length];
+  $('#heroSpeech').textContent = msg;
+  showToast('小隊長：' + msg, 'hand');
+  playSound('highfive');
+  vibrate(25);
+};
+
+renderGame();
+buildGuide();
+</script>
+</body>
+</html>
