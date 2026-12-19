@@ -290,7 +290,7 @@ svg{display:block}
 /* ===== 彈窗 ===== */
 .overlay{position:fixed;inset:0;z-index:50;background:#0f2a66b3;display:flex;align-items:flex-end;justify-content:center;padding:0}
 .overlay[hidden]{display:none}
-.dialog{position:relative;width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--paper);padding:18px 18px 24px;border-top:4px solid var(--ink);animation:sheet-up .28s cubic-bezier(.2,.8,.2,1)}
+.dialog{position:relative;width:100%;max-width:560px;max-height:92vh;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;background:var(--paper);padding:18px 18px 24px;border-top:4px solid var(--ink);animation:sheet-up .28s cubic-bezier(.2,.8,.2,1)}
 @media(min-width:600px){.overlay{align-items:center;padding:24px}.dialog{border:3px solid var(--ink)}}
 .dialog:focus{outline:none}
 .close{position:absolute;right:10px;top:10px;width:44px;height:44px;display:grid;place-items:center;border:var(--rule) solid var(--ink);background:#fff}
@@ -298,9 +298,10 @@ svg{display:block}
 .dialog h2{font-family:var(--serif);font-weight:900;font-size:26px;letter-spacing:.08em;line-height:1.3;padding-right:52px}
 .dialog .lead{font-size:15.5px;margin-top:6px;font-weight:500}
 .dialog .block p,.dialog .block li{font-size:15.5px;line-height:1.75}
-.insert-label{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.insert-label{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px 12px;margin-bottom:6px;padding-right:52px}
 .insert-label svg{width:76px;height:50px;border:var(--rule) solid var(--ink);background:#fff;padding:3px}
 .insert-label .kind{font-size:13px;font-weight:900;letter-spacing:.1em;display:block}
+.dialog .insert-label h2{grid-column:1/-1;margin-right:-52px;padding-right:0}
 .supplies{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55}
 .supplies th,.supplies td{border:var(--rule) solid var(--ink);padding:7px 8px;text-align:left;vertical-align:top}
 .supplies th{background:var(--tint);font-weight:900}
@@ -1525,7 +1526,7 @@ function renderReceipt(i, justDone, firstTime = false) {
 function openNote(i) {
   const k = knowledgeNotes[i];
   const how = k.table ? `<div class="supplies-wrap"><table class="supplies"><thead><tr>${k.table[0].map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${k.table.slice(1).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : `<p>${k.how}</p>`;
-  openDialog(`<div class="insert-label">${noteArt(k.art)}<div><span class="kind">藥品標籤 ${i + 1}／${knowledgeNotes.length}</span><h2 id="dialogTitle">${k.title}</h2></div></div>
+  openDialog(`<div class="insert-label">${noteArt(k.art)}<span class="kind">藥品標籤 ${i + 1}／${knowledgeNotes.length}</span><h2 id="dialogTitle">${k.title}</h2></div>
     <section class="block"><div class="band">適用情況</div><div class="block-body"><p>${k.when}</p></div></section>
     <section class="block"><div class="band">${k.table ? '用具與替代品對照' : '用法'}</div><div class="block-body">${how}</div></section>
     <section class="block" style="border-color:var(--red)"><div class="band" style="background:var(--red)">注意事項</div><div class="block-body"><p>${k.note}</p></div></section>
