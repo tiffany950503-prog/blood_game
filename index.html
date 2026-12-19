@@ -452,11 +452,36 @@ footer{border-top:1px solid var(--line);background:#f0f3eb;padding:18px 0}
   .main-nav{display:none;position:absolute;left:13px;right:13px;top:64px;height:auto;padding:8px;background:#fffefa;border:1px solid var(--line);border-radius:13px;box-shadow:0 9px 30px #203e271a;gap:3px}
   .main-nav.open{display:flex;flex-direction:column}
   .nav-item{padding:11px 12px;justify-content:flex-start}
-  .hero-copy{max-width:100%;padding:20px 18px}
-  .hero-copy>p,.hero-meta,.hero-actions{max-width:65%}
-  .hero-companion{width:170px;right:-12px}
+  .nav-item.active{background:var(--mint);border-radius:9px}
+  .nav-item.active:after{display:none}
+  .header-inner{gap:10px}
+  .brand{gap:8px}
+  .brand-mark{width:36px;height:38px}
+  .brand-name{font-size:19px;letter-spacing:1px}
+  .brand small{font-size:7px;letter-spacing:2px}
+  .header-tools{margin-left:auto;gap:6px}
+  .sound-button,.vibe-button,.mobile-nav-button{width:36px;height:38px}
+  .badges-button{font-size:0;gap:5px;padding:8px 9px;min-height:38px}
+  .hero{display:flex;flex-direction:column;min-height:0}
+  .hero-copy{max-width:100%;padding:20px 18px 6px}
+  .hero-copy>p{font-size:14px;line-height:1.8}
+  .hero-meta{flex-wrap:wrap;gap:6px 12px;font-size:11.5px}
+  .hero-meta span+span{border-left:0;padding-left:0}
+  .hero-copy>p br{display:none}
+  .hero-actions{flex-wrap:wrap;gap:10px 14px}
+  .hero-actions small{flex-basis:100%;order:2}
+  .hero-companion{position:relative;right:auto;bottom:auto;width:200px;align-self:center;margin:-4px 0 -2px}
+  .section-heading{flex-wrap:wrap;gap:6px 10px}
+  .section-heading h2{font-size:22px;white-space:nowrap}
+  .section-caption{flex-basis:100%;margin-left:0}
+  .section-code{display:none}
+  .footer-inner{flex-direction:column;align-items:flex-start;gap:6px}
   aside{grid-template-columns:1fr}
   .knowledge-grid,.ppe-grid,.handoff-cards{grid-template-columns:1fr}
+}
+@media(max-width:360px){
+  .brand small{display:none}
+  .hero h1{font-size:38px;letter-spacing:2px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
