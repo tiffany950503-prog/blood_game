@@ -1,0 +1,329 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T17:42:13.244279Z",
+  "title": "Design System: 校園急救藥局・止血處方",
+  "extensions": {
+    "colorMeta": {
+      "bag-ink": {
+        "role": "primary",
+        "displayName": "Bag Ink",
+        "canonical": "#173a85",
+        "tonalRamp": [
+          "#0a1a3d",
+          "#0f2a66",
+          "#173a85",
+          "#2c45ad",
+          "#5a6fc4",
+          "#93a3dc",
+          "#d3dcf0",
+          "#eef2fa"
+        ]
+      },
+      "bag-ink-deep": {
+        "role": "primary",
+        "displayName": "Bag Ink Deep",
+        "canonical": "#0f2a66",
+        "tonalRamp": [
+          "#0a1a3d",
+          "#0f2a66",
+          "#173a85",
+          "#2c45ad",
+          "#5a6fc4",
+          "#93a3dc",
+          "#d3dcf0",
+          "#eef2fa"
+        ]
+      },
+      "ballpoint": {
+        "role": "secondary",
+        "displayName": "Ballpoint",
+        "canonical": "#2c45ad",
+        "tonalRamp": [
+          "#0a1a3d",
+          "#0f2a66",
+          "#173a85",
+          "#2c45ad",
+          "#5a6fc4",
+          "#93a3dc",
+          "#d3dcf0",
+          "#eef2fa"
+        ]
+      },
+      "seal-red": {
+        "role": "tertiary",
+        "displayName": "Seal Red",
+        "canonical": "#c2302a",
+        "tonalRamp": [
+          "#3d0e0c",
+          "#6e1a16",
+          "#9a2621",
+          "#c2302a",
+          "#d9615b",
+          "#e9a19c",
+          "#f6d3d0",
+          "#fbe9e7"
+        ]
+      },
+      "seal-red-wash": {
+        "role": "tertiary",
+        "displayName": "Seal Red Wash",
+        "canonical": "#fbe9e7",
+        "tonalRamp": [
+          "#3d0e0c",
+          "#6e1a16",
+          "#9a2621",
+          "#c2302a",
+          "#d9615b",
+          "#e9a19c",
+          "#f6d3d0",
+          "#fbe9e7"
+        ]
+      },
+      "bag-paper": {
+        "role": "neutral",
+        "displayName": "Bag Paper",
+        "canonical": "#fbfbf8",
+        "tonalRamp": [
+          "#0a1a3d",
+          "#0f2a66",
+          "#173a85",
+          "#2c45ad",
+          "#5a6fc4",
+          "#93a3dc",
+          "#d3dcf0",
+          "#eef2fa"
+        ]
+      },
+      "label-white": {
+        "role": "neutral",
+        "displayName": "Label White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0a1a3d",
+          "#0f2a66",
+          "#173a85",
+          "#2c45ad",
+          "#5a6fc4",
+          "#93a3dc",
+          "#d3dcf0",
+          "#eef2fa"
+        ]
+      },
+      "halftone": {
+        "role": "neutral",
+        "displayName": "Halftone",
+        "canonical": "#e7ecf7",
+        "tonalRamp": [
+          "#0a1a3d",
+          "#0f2a66",
+          "#173a85",
+          "#2c45ad",
+          "#5a6fc4",
+          "#93a3dc",
+          "#d3dcf0",
+          "#eef2fa"
+        ]
+      },
+      "halftone-deep": {
+        "role": "neutral",
+        "displayName": "Halftone Deep",
+        "canonical": "#d3dcf0",
+        "tonalRamp": [
+          "#0a1a3d",
+          "#0f2a66",
+          "#173a85",
+          "#2c45ad",
+          "#5a6fc4",
+          "#93a3dc",
+          "#d3dcf0",
+          "#eef2fa"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "止血處方 title only."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Primary button and stage titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prompts, options, table cells."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Inverse band headers."
+      },
+      "hand": {
+        "displayName": "Hand",
+        "purpose": "Pharmacist handwriting, always Ballpoint."
+      }
+    },
+    "shadows": [
+      {
+        "name": "bag-on-desk",
+        "value": "0 0 0 1px rgba(0,0,0,.12),0 24px 60px rgba(4,12,32,.45)",
+        "purpose": "The bag resting on the ink desk."
+      },
+      {
+        "name": "sticker-lip",
+        "value": "0 1px 0 #173a85,0 2px 0 #0f2a6622",
+        "purpose": "Printed lip of a sticker."
+      },
+      {
+        "name": "dragging",
+        "value": "0 10px 24px #0f2a6640",
+        "purpose": "Item being dragged."
+      },
+      {
+        "name": "stamp-ring",
+        "value": "inset 0 0 0 4px #fbfbf8,inset 0 0 0 6px currentColor",
+        "purpose": "Seal double ring."
+      }
+    ],
+    "motion": [
+      {
+        "name": "stamp-in",
+        "value": ".5s cubic-bezier(.2,.9,.25,1.25)",
+        "purpose": "Seal stamping onto the receipt."
+      },
+      {
+        "name": "pen-tick",
+        "value": ".32s cubic-bezier(.2,.8,.2,1)",
+        "purpose": "Ballpoint tick drawing on a right answer."
+      },
+      {
+        "name": "soft-shake",
+        "value": ".32s ease",
+        "purpose": "Wrong answer."
+      },
+      {
+        "name": "view-in",
+        "value": ".3s cubic-bezier(.2,.8,.2,1)",
+        "purpose": "Screen change."
+      },
+      {
+        "name": "sheet-up",
+        "value": ".28s cubic-bezier(.2,.8,.2,1)",
+        "purpose": "Bottom-sheet dialog."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "max-width:360px"
+      },
+      {
+        "name": "desk",
+        "value": "min-width:600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid ink slab; starts or continues a dose.",
+      "html": "<button class=\"ds-cta\">開始第一帖：宿舍的玻璃杯<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:62px;padding:10px 20px;border:0;background:#173a85;color:#fbfbf8;font:900 18px/1.4 'Noto Sans TC','PingFang TC',sans-serif;letter-spacing:.06em;cursor:pointer} .ds-cta:hover{background:#0f2a66} .ds-cta:focus-visible{outline:3px solid #c2302a;outline-offset:3px} .ds-cta:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Band",
+      "kind": "custom",
+      "refersTo": "band",
+      "description": "Inverse printed section header.",
+      "html": "<div class=\"ds-band\">處方內容<small>共三帖・已領 0 帖</small></div>",
+      "css": ".ds-band{display:flex;justify-content:space-between;align-items:center;background:#173a85;color:#fbfbf8;font:900 15px/1.4 'Noto Sans TC','PingFang TC',sans-serif;letter-spacing:.12em;padding:6px 10px} .ds-band small{font-size:13px;font-weight:700;letter-spacing:.04em}"
+    },
+    {
+      "name": "Field Table",
+      "kind": "card",
+      "description": "Ink label column beside paper value cells.",
+      "html": "<table class=\"ds-ft\"><tr><th>適用</th><td>身邊有人受傷流血的你</td></tr><tr><th>用法</th><td>依序執行，<b>一步完成再下一步</b></td></tr></table>",
+      "css": ".ds-ft{width:100%;border-collapse:collapse;font:500 15px/1.6 'Noto Sans TC','PingFang TC',sans-serif;color:#173a85;background:#fbfbf8} .ds-ft th{background:#173a85;color:#fbfbf8;font-weight:900;letter-spacing:.2em;text-align:left;padding:9px 12px;width:5em;border:1.5px solid #173a85} .ds-ft td{padding:9px 12px;border:1.5px solid #173a85}"
+    },
+    {
+      "name": "Option Row",
+      "kind": "button",
+      "refersTo": "option-row",
+      "description": "Rule-joined answer row with pen tick.",
+      "html": "<button class=\"ds-opt\"><span class=\"ds-box\"></span>先確認周圍安全，再靠近</button>",
+      "css": ".ds-opt{display:flex;gap:11px;align-items:flex-start;width:100%;min-height:52px;padding:12px 11px;border:1.5px solid #173a85;background:#fbfbf8;color:#173a85;font:500 16px/1.6 'Noto Sans TC','PingFang TC',sans-serif;text-align:left;cursor:pointer} .ds-opt:hover{background:#e7ecf7} .ds-opt:focus-visible{outline:3px solid #c2302a;outline-offset:3px} .ds-box{flex:none;width:22px;height:22px;margin-top:2px;border:1.5px solid #173a85}"
+    },
+    {
+      "name": "Pharmacist Note",
+      "kind": "custom",
+      "refersTo": "pharmacist-note",
+      "description": "Ballpoint handwriting on ruled lines.",
+      "html": "<p class=\"ds-note\">先別急著碰傷口，看看地上還有沒有碎玻璃。</p>",
+      "css": ".ds-note{margin:0;font:400 17.5px/1.5 'LXGW WenKai TC','Kaiti TC',serif;color:#2c45ad;padding:8px 10px 8px 34px;background:repeating-linear-gradient(transparent 0 25px,#2c45ad1f 25px 26px)}"
+    },
+    {
+      "name": "Medicine Sticker",
+      "kind": "card",
+      "refersTo": "sticker",
+      "description": "Pasted-on knowledge label with peeling corner.",
+      "html": "<button class=\"ds-sticker\"><b>直接加壓</b><span>用乾淨布料持續按壓</span></button>",
+      "css": ".ds-sticker{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px;text-align:left;background:#fff;border:2px solid #173a85;border-radius:10px;color:#173a85;font:500 14px/1.5 'Noto Sans TC','PingFang TC',sans-serif;box-shadow:0 1px 0 #173a85;overflow:hidden;cursor:pointer} .ds-sticker b{font-size:16px;font-weight:900} .ds-sticker:after{content:'';position:absolute;right:0;bottom:0;width:22px;height:22px;background:linear-gradient(135deg,#fff 50%,#d3dcf0 50%);border-top-left-radius:6px} .ds-sticker:hover{transform:rotate(-1deg)} .ds-sticker:focus-visible{outline:3px solid #c2302a;outline-offset:3px}"
+    },
+    {
+      "name": "Caution Box",
+      "kind": "custom",
+      "refersTo": "caution",
+      "description": "Dashed red printed warning.",
+      "html": "<p class=\"ds-caution\"><b>注意事項</b>　本處方僅供急救觀念學習，不取代實作訓練。</p>",
+      "css": ".ds-caution{margin:0;border:2px dashed #c2302a;color:#c2302a;padding:10px 12px;font:700 14.5px/1.65 'Noto Sans TC','PingFang TC',sans-serif}"
+    },
+    {
+      "name": "Seal Stamp",
+      "kind": "custom",
+      "description": "Red double-ring 已領藥 seal.",
+      "html": "<div class=\"ds-stamp\">已領藥<small>12/19</small></div>",
+      "css": ".ds-stamp{width:116px;height:116px;border-radius:50%;display:grid;place-content:center;text-align:center;color:#c2302a;font:900 24px/1.1 'Noto Serif TC',serif;box-shadow:inset 0 0 0 4px #fbfbf8,inset 0 0 0 6px currentColor;border:2px solid currentColor;transform:rotate(-8deg)} .ds-stamp small{display:block;font:700 11px 'Noto Sans TC',sans-serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Pharmacy Bag (藥袋)",
+    "overview": "**Creative North Star: \"The Pharmacy Bag\" (藥袋)**\n\nEvery screen is one printed paper pharmacy bag from a campus first-aid pharmacy. The site prints it in one ink, a deep bag blue. Ruled tables carry the facts: indication, usage and pickup. A pharmacist marks progress in ballpoint and seals the result with a red stamp. The three scenarios are 帖 (doses) on one prescription. Completing a dose earns a 已領藥 stamp and a pickup number, and the visitor shows that receipt to booth staff.\n\nThe world rejects what the user called \"too AI\": rows of identical rounded cards, a safe pastel palette, English decorative eyebrows, generic illustration and a mascot. Character comes from print conventions: rules, inverse bands, vertical labels, dashed caution boxes and a perforated zigzag edge. The pharmacist's handwritten note replaces the mascot.",
+    "keyCharacteristics": [
+      "One-colour print in blue, plus red used only for seals, warnings and wrong answers.",
+      "Ruled field tables and inverse bands in place of cards.",
+      "Ballpoint hand sketches and handwritten notes for anything a person would draw or write.",
+      "A stamp is the reward, with no badges, XP or sound.",
+      "Phone-portrait first: the bag is at most 560px wide and sits on a blue desk at wider widths."
+    ],
+    "rules": [
+      {
+        "name": "The One Ink Rule",
+        "body": "Print is Bag Ink and handwriting is Ballpoint; never introduce a third blue or a grey text colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Seal Rule",
+        "body": "Red means a seal, a warning or a mistake. It never decorates.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Eyebrow Rule",
+        "body": "There are no English kicker labels. A heading is introduced by a printed band or a field name, as on a real bag.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "**Do** keep every screen a printed bag: rules, bands and field tables in Bag Ink (#173a85) on Bag Paper (#fbfbf8).",
+      "**Do** write anything a person would handwrite in LXGW WenKai TC in Ballpoint (#2c45ad).",
+      "**Do** reward with a red stamp (#c2302a) and a pickup number.",
+      "**Do** keep tap targets at least 52px tall and text at WCAG AA or better."
+    ],
+    "donts": [
+      "**Don't** add rounded card grids, badges, XP, a mascot or sound.",
+      "**Don't** use English decorative labels or eyebrows.",
+      "**Don't** use red for decoration; it is reserved for seals, warnings and mistakes.",
+      "**Don't** add gradients, glows or a third blue."
+    ]
+  }
+}
